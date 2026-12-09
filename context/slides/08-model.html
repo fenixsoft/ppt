@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>07 · 企业上下文模型</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* ===== 关系图：HTML 节点 + 一层 SVG 画连线 ===== */
+/* 结构：.arch（grid 三行：agents / ctx / sources） + .wires（绝对定位 SVG）
+ * 节点用 HTML，便于后续加动画（逐层出现、连线描边、数据流动）。 */
+.arch-wrap{margin:4px 0 0;height:800px;position:relative}
+.arch-html{position:absolute;inset:0;z-index:1;display:grid;grid-template-rows:auto 1fr auto;gap:26px}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5}
+.arch-html .cap{font-family:var(--font-mono);font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--text-3);margin:0 0 8px}
+.arch-html .cap.blue{color:var(--accent-2)}
+.arch-html .cap.grey{color:var(--text-2)}
+
+/* 顶：Agent */
+.agents{position:relative;padding-top:28px}
+.ag-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.ag{height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#fff;background:var(--accent-2);border:1.5px solid var(--accent-2)}
+.ag.outline{background:#fff;color:var(--accent-2)}
+.agents .cap{position:absolute;left:0;top:0;margin:0}
+.sources .cap{position:absolute;left:0;bottom:0;margin:0}
+.sources{position:relative;padding-bottom:28px}
+
+/* 中：企业上下文 · 四层，外面一个虚线框 */
+.ctx{position:relative;border:2px dashed var(--accent-2);border-radius:14px;padding:42px 24px 24px 22px;display:grid;grid-template-rows:repeat(4,1fr);gap:12px;margin:0}
+.ctx > .cap{position:absolute;left:16px;top:12px;margin:0 0 8px}
+.ly{border:2px solid var(--accent-2);border-radius:10px;background:#fff;display:grid;grid-template-columns:200px 1fr;align-items:center;padding:0 22px 0 18px;gap:10px}
+.ly .nm b{display:block;font-size:24px;color:var(--accent-2);line-height:1.2}
+.ly .nm span{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--text-3)}
+.ly .d{display:flex;flex-direction:column;justify-content:center}
+.ly .d b{display:block;font-size:17px;color:var(--accent-2);line-height:1.3}
+.ly .d p{margin:2px 0 0;font-size:15.5px;color:var(--text-2);line-height:1.45}
+.ly .d i{display:block;margin-top:4px;font-style:normal;font-size:13px;color:var(--text-3);line-height:1.4}
+.ly.hot{background:#fff;border-color:var(--accent-2)}
+.ly.hot .nm b, .ly.hot .d b{color:var(--accent-2)}
+.ly.hot .nm span{color:var(--text-3)}
+.ly.hot .d p{color:var(--text-2)}
+.ly.hot .d i{color:var(--text-3)}
+
+/* 底：源 */
+.sources{position:relative;padding-bottom:28px}
+.src-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.src{height:52px;border-radius:8px;background:var(--surface-2);border:1.5px solid var(--text-2);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--text-2)}
+
+/* 四层可交互：hover 抬起，点击弹建设方案 */
+.ly{cursor:pointer;transition:background .22s}
+.ly:hover{background:color-mix(in srgb,var(--accent-2) 5%,#fff)}
+.ly.active{background:color-mix(in srgb,var(--accent-2) 8%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-2) 25%,transparent)}
+.ly{position:relative}
+.ly .hint{position:absolute;right:18px;bottom:12px;font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--text-3);opacity:0;transition:opacity .2s}
+.ly:hover .hint{opacity:1}
+.pop{position:absolute;z-index:20;width:620px;border:1.5px solid var(--accent-2);border-radius:14px;background:#fff;box-shadow:0 24px 60px rgba(10,37,64,.18),0 6px 16px rgba(10,37,64,.08);padding:22px 26px 20px;opacity:0;transform:translateY(8px) scale(.98);pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.pop.on{opacity:1;transform:none;pointer-events:auto}
+.pop .ph{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.pop .ph b{font-size:24px;color:var(--accent-2)}
+.pop .ph span{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--text-3)}
+.pop .pq{margin:0 0 12px;font-size:15px;color:var(--text-2)}
+.pop ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.pop li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;line-height:1.55;color:var(--text-2)}
+.pop li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent-2);margin-top:7px}
+.pop li b{color:var(--text-1)}
+.pop li i{font-style:normal;color:var(--accent-2);font-weight:600}
+.pop .close{position:absolute;right:14px;top:12px;width:28px;height:28px;border:0;border-radius:50%;background:var(--surface-2);color:var(--text-2);font-size:16px;cursor:pointer;line-height:1}
+.pop .close:hover{background:var(--accent-2);color:#fff}
+.pop .foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--text-3)}
+.pop .foot b{color:var(--text-2)}
+/* 旁注 */
+.note{position:absolute;font-size:13px;color:var(--accent-2);line-height:1.4;white-space:nowrap;background:#fff;padding:2px 8px;border-radius:6px;z-index:6}
+.note small{display:block;font-size:12px;color:var(--text-3)}
+
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal" data-interactive>
+<div class="deck">
+
+<section class="slide" data-title="企业上下文模型">
+  <header class="slide-head">
+    <p class="kicker">模型</p>
+    <h2 class="h2">企业上下文四层模型：从数据接入到被 Agent 消费的业界参考实现</h2>
+  </header>
+
+  <div class="slide-body">
+
+  <div class="arch-wrap">
+    <div class="arch-html" id="arch">
+      <!-- 顶部：消费上下文的 Agent -->
+      <div class="agents" id="agents">
+        <p class="cap blue">消费上下文的 Agent</p>
+        <div class="ag-row">
+        <div class="ag" data-ag>领域 Agent（财经 / 采购 / 供应）</div>
+        <div class="ag" data-ag>工作助手</div>
+        <div class="ag" data-ag>外部 Agent（MCP 客户端）</div>
+        <div class="ag" data-ag>IT 应用（AP / TP）</div>
+        <div class="ag outline" data-ag>开发与治理人员</div>
+        </div>
+      </div>
+
+      <!-- 中：企业上下文四层（虚线框整体） -->
+      <div class="ctx" id="ctx">
+        <p class="cap blue">企业上下文</p>
+        <div class="ly" data-ly="consume">
+          <div class="nm"><b>消费层</b><span>找得到</span></div>
+          <div class="d"><b>有什么、怎么连</b><p>图 / 表 / 列 / 文档 / 关系，让 Agent 找得到权威数据源</p><i>AWS Context Graph（数据节点 + 本体类型节点 + 派生节点） · Snowflake Horizon Context（结构 / 运营层 + 血缘）</i><span class="hint">点击查看建设方案</span></div>
+        </div>
+        <div class="ly" data-ly="semantic">
+          <div class="nm"><b>语义层</b><span>算得对 · 答得准</span></div>
+          <div class="d"><b>什么意思、何时适用</b><p>术语 / 指标 / 维度 / 适用规则，全公司一个定义</p><i>AWS Ontology（类 + 关系，可导入 OWL）+ 检索指令 · Snowflake Semantic Views（逻辑表 / 事实 / 指标 / 维度）+ Context Graph（行业语义 / 决策框架）</i><span class="hint">点击查看建设方案</span></div>
+        </div>
+        <div class="ly" data-ly="govern">
+          <div class="nm"><b>治理层</b><span>信得过</span></div>
+          <div class="d"><b>哪个可信</b><p>策展 / 人审、权限继承、出处追溯、评测</p><i>AWS 变更集 + 策展策略（自动 / 人审 / 丢弃）、身份透传到源 · Snowflake 同平台 RBAC / 行级 / 列级掩码，对人和 Agent 一致</i><span class="hint">点击查看建设方案</span></div>
+        </div>
+        <div class="ly hot" data-ly="access">
+          <div class="nm"><b>接入层</b><span>调得动</span></div>
+          <div class="d"><b>已有数据如何被使用</b><p>统一工具契约（API / SQL / MCP），查询下推或平台内取用</p><i>AWS 托管 MCP Server（Search / Traverse / AgenticRetrieve / ExecuteSql，数据留在源） · Snowflake 托管 MCP Server（Cortex Analyst / Search，数据先进平台）</i><span class="hint">点击查看建设方案</span></div>
+        </div>
+      </div>
+
+      <!-- 底部：源 -->
+      <div class="sources" id="sources">
+        <p class="cap grey">企业现有 IT 系统 · 各域湖仓</p>
+        <div class="src-row">
+          <div class="src" data-src>企业应用：ERP · CRM · SRM …</div>
+          <div class="src" data-src>各域数据湖仓：财经 · 采购 · 供应 · 研发</div>
+          <div class="src" data-src>知识库 Athena · 企业模型 EADM / DMAP</div>
+        </div>
+      </div>
+
+    <div class="pop" id="pop" role="dialog" aria-live="polite">
+      <button class="close" aria-label="关闭">×</button>
+      <div class="ph"><b id="popTitle"></b><span id="popTag"></span></div>
+      <p class="pq" id="popQ"></p>
+      <ul id="popList"></ul>
+      <div class="foot" id="popFoot"></div>
+    </div>
+      <!-- 旁注 -->
+      <div class="note" id="noteTop" style="right:0">① 取用上下文<small>查图 / Wiki / RAG</small></div>
+      <div class="note" id="noteBot" style="right:0">② 已有数据被使用<small>数据不搬家</small></div>
+    </div>
+    <svg class="wires" id="wires" aria-hidden="true">
+      <defs>
+        <marker id="arrDn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8898aa"/></marker>
+        <marker id="arrUp" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1d4ed8"/></marker>
+      </defs>
+      <g id="wDown" stroke="#8898aa" stroke-width="2" fill="none" marker-end="url(#arrDn)"></g>
+      <g id="wUp" stroke="#1d4ed8" stroke-width="2.5" fill="none" marker-end="url(#arrUp)"></g>
+    </svg>
+  </div>
+
+  </div>
+
+  <div class="deck-footer"><span class="mono">模型 · 企业上下文四层</span><span class="slide-number" data-current="8" data-total="11"></span></div>
+  <aside class="notes">
+    <p>这一页把企业上下文拆成四层，用一张关系图说清它和企业现有系统、Agent 的关系。</p>
+    <p><strong>从下往上看。</strong>最下面是企业现有的 IT 系统和各域湖仓：企业应用、湖仓、知识库 Athena 和企业模型 EADM / DMAP，数据不搬家。中间虚线框里是企业上下文的四层，是一个整体：接入层在最下，负责让已有数据能被用；治理层管哪个可信；语义层管什么意思、何时适用；消费层在最上，管有什么、怎么连。最上面是消费上下文的各类 Agent。</p>
+    <p><strong>两条流。</strong>② 源系统的数据经接入层被使用，查询下推或平台内取用；① Agent 向下取用上下文，查图、Wiki、RAG 都行。右侧那条竖条是治理贯穿各层。</p>
+    <p>每层都标了 AWS 和 Snowflake 的对应实现。接入层高亮，因为它是这次要重点解决的：<strong>持续建设与改进</strong>。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+<script>
+/* 连线：按 HTML 节点的实际位置计算，窗口 resize / 主题切换后重算。
+ * 节点是 DOM 元素，后续动画（逐层出现、连线描边、数据流动）可直接按 data-* 选择。 */
+(function(){
+  /* ===== 建设方案数据 ===== */
+  var PLAN={
+    consume:{title:'消费层',tag:'CONSUME',q:'外部怎么用？提供多种应用接口，让 Agent 按场景选择取用方式。',items:[
+      ['语义指标映射','Ontology Metric Mapping，按指标定义直接取数'],
+      ['图检索','GraphQL / Context Graph，沿实体关系遍历'],
+      ['向量检索','RAG，对非结构化文档做语义近邻'],
+      ['文本检索','LLMWiki，对知识库做关键词与摘要检索']],foot:'业界：AWS Search APIs / MCP · Snowflake Cortex · Databricks Genie One MCP'},
+    semantic:{title:'语义层',tag:'SEMANTICS',q:'什么意思、怎么算？描述业务对象及关系，定义指标的具体算法。',items:[
+      ['业务对象与关系','用 Ontology 描述实体、属性、关系与约束'],
+      ['指标计算','Metric 定义口径、聚合方式、维度与适用条件'],
+      ['标准化','Snowflake、Salesforce 等发起 <i>OSI（Open Semantic Interchange）</i>，尝试把语义模型变成可交换的标准']],foot:'业界：AWS Ontology · Snowflake Semantic View · Databricks Genie Ontology'},
+    govern:{title:'治理层',tag:'GOVERN',q:'哪个可信？管权限、血缘、起草、策略与审计。',items:[
+      ['权限与血缘','Horizon Catalog / Unity Catalog，统一资产目录与 lineage'],
+      ['AI 起草','AWS Context Accelerator 起草本体、Databricks Snippet 从使用中学习，人审后入库'],
+      ['策略与观测','策展策略（自动 / 人审 / 丢弃）、质量评估、陈旧检测'],
+      ['审计','每次回答可追溯到源、关系与路径']],foot:'业界：AWS Curation Policy · Snowflake Horizon · Databricks Unity Catalog'},
+    access:{title:'接入层',tag:'ACCESS',q:'已有数据如何被使用？兼容两种接入方式，不绑定单一架构。',items:[
+      ['逻辑统一','AWS 方案：数据留在源，只读元数据，查询下推、原地计算'],
+      ['物理统一','Snowflake / Databricks 方案：数据先进平台，再在平台内取用'],
+      ['统一工具契约','API / SQL / MCP 三类入口，Agent 不用自己拼查询']],foot:'业界：AWS Context（下推）· Snowflake / Databricks（入湖）'}};
+  var pop=document.getElementById('pop'), popTitle=document.getElementById('popTitle'), popTag=document.getElementById('popTag'),
+      popQ=document.getElementById('popQ'), popList=document.getElementById('popList'), popFoot=document.getElementById('popFoot');
+  var current=null;
+  function openPop(ly){
+    var k=ly.getAttribute('data-ly'), d=PLAN[k]; if(!d) return;
+    document.querySelectorAll('.ly').forEach(function(e){e.classList.toggle('active',e===ly)});
+    popTitle.textContent=d.title; popTag.textContent=d.tag; popQ.textContent=d.q;
+    popList.innerHTML=d.items.map(function(it){return '<li><div><b>'+it[0]+'</b>　'+it[1]+'</div></li>'}).join('');
+    popFoot.innerHTML=d.foot;
+    /* 定位：弹到层的右侧，垂直居中于该层；放不下就放左侧 */
+    var host=document.querySelector('.arch-wrap'), hr=host.getBoundingClientRect(), lr=ly.getBoundingClientRect();
+    pop.classList.add('on'); var pw=pop.offsetWidth, ph=pop.offsetHeight;
+    /* 右侧固定列，垂直对齐所点层（层高不够则夹在容器内）；不遮左侧层名 */
+    var left=host.clientWidth-pw-36;
+    var top=lr.top-hr.top; if(top+ph>host.clientHeight-8) top=host.clientHeight-ph-8; top=Math.max(8,top);
+    pop.style.left=left+'px'; pop.style.top=top+'px'; current=ly;
+  }
+  function closePop(){ pop.classList.remove('on'); current=null; document.querySelectorAll('.ly.active').forEach(function(e){e.classList.remove('active')}); }
+  document.querySelectorAll('.ly').forEach(function(ly){
+    ly.addEventListener('click', function(e){ e.stopPropagation(); if(current===ly){closePop();return;} openPop(ly); });
+  });
+  pop.addEventListener('click', function(e){ e.stopPropagation(); });
+  pop.querySelector('.close').addEventListener('click', closePop);
+  document.addEventListener('click', function(e){ if(current && !pop.contains(e.target) && !e.target.closest('.ly')) closePop(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && current){ e.stopPropagation(); closePop(); } }, true);
+  /* 跟随鼠标的高亮：鼠标在哪一层，哪一层 hover 态（CSS :hover 已覆盖；这里补一个指针提示） */
+  var arch=document.getElementById('arch');
+  arch.addEventListener('mousemove', function(e){ var ly=e.target.closest('.ly'); arch.classList.toggle('over-ly', !!ly); });
+  arch.style.cursor=''; document.head.insertAdjacentHTML('beforeend','<style>.arch-html.over-ly{cursor:pointer}</style>');
+
+  var wrap=document.getElementById('arch'), svg=document.getElementById('wires');
+  var gD=document.getElementById('wDown'), gU=document.getElementById('wUp');
+  function rel(el){ var a=el.getBoundingClientRect(), b=wrap.getBoundingClientRect(); return {x:a.left-b.left, y:a.top-b.top, w:a.width, h:a.height}; }
+  function path(d,color,w){ var p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); p.setAttribute('stroke',color); p.setAttribute('stroke-width',w); p.setAttribute('fill','none'); return p; }
+  function draw(){
+    svg.setAttribute('width', wrap.clientWidth); svg.setAttribute('height', wrap.clientHeight);
+    svg.removeAttribute('viewBox');
+    gD.innerHTML=''; gU.innerHTML='';
+    var ctx=rel(document.getElementById('ctx'));
+    /* Agent → 消费层（向下，灰） */
+    var ags=document.querySelectorAll('[data-ag]');
+    var cols=Math.max(1,ags.length), cw=ctx.w/cols;
+    ags.forEach(function(el,i){ var a=rel(el); var x=a.x+a.w/2, y0=a.y+a.h+2, y1=ctx.y-4; {var e=path('M'+x+','+y0+' L'+x+','+y1,'#8898aa',2.2); e.setAttribute('marker-end','url(#arrDn)'); gD.appendChild(e);} });
+    /* 源 → 接入层（向上，蓝） */
+    var srcs=document.querySelectorAll('[data-src]');
+    /* Blue: source top → dashed box bottom. The grid gap (26px) equals the
+     * agents→box gap, so grey and blue arrows are the same length. */
+    srcs.forEach(function(el,i){ var a=rel(el); var x=a.x+a.w/2, y0=a.y-2, y1=ctx.y+ctx.h+4; {var e=path('M'+x+','+y0+' L'+x+','+y1,'#1d4ed8',2.2); e.setAttribute('marker-end','url(#arrUp)'); gU.appendChild(e);} });
+    /* 旁注位置 */
+    var nt=document.getElementById('noteTop'), nb=document.getElementById('noteBot');
+    nt.style.top=(ctx.y-34)+'px'; nb.style.top=(ctx.y+ctx.h-22)+'px';
+    nt.style.right='16px'; nb.style.right='16px';
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  window.addEventListener('resize', draw); window.addEventListener('load', draw);
+  window.addEventListener('message', function(e){ if(e.data && e.data.type==='slide-show') setTimeout(draw,60); });
+  setTimeout(draw, 120); setTimeout(draw, 600);
+})();
+</script>
+</body>
+</html>

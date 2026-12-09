@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>03b · 价值：四件事，一次做对</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+.val{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}
+.vc{border:1px solid var(--border);border-top:4px solid var(--accent-2);border-radius:12px;background:var(--surface);padding:18px 18px 14px;display:flex;flex-direction:column}
+.vc .k{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--accent-2)}
+.vc > b{display:block;font-size:22px;color:var(--text-1);margin:6px 0 8px;line-height:1.2}
+.vc .d{margin:0;font-size:15px;line-height:1.6;color:var(--text-2);padding-bottom:14px;border-bottom:1px dashed var(--border);margin-bottom:14px}
+.vc .d em{font-style:normal;color:var(--accent-2);font-weight:600}
+.news{margin:0;border:1px solid var(--border);border-radius:8px;background:#fff;overflow:hidden;flex:1;min-height:0;box-shadow:var(--shadow)}
+.news img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center}
+.src{margin-top:10px;font-family:var(--font-mono);font-size:12px;line-height:1.4;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src a{color:var(--accent-2);text-decoration:none;border-bottom:1px dotted var(--accent-2)}
+.before-after{margin-top:18px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.before-after .hd{display:grid;grid-template-columns:200px 1fr 1fr;background:var(--accent);color:var(--accent-ink,#fff);font-size:16px;font-weight:700}
+.before-after .hd > div{padding:11px 16px}
+.before-after .r{display:grid;grid-template-columns:200px 1fr 1fr;border-top:1px solid var(--border);font-size:16.5px}
+.before-after .r > div{padding:12px 16px;line-height:1.5;font-size:15.5px}
+.before-after .r > div:first-child{font-weight:700;color:var(--text-1);background:var(--surface-2)}
+.before-after .r .b{color:var(--text-2)}
+.before-after .r .a{color:var(--text-1);background:color-mix(in srgb,var(--good) 6%,var(--surface))}
+.before-after .r .a b{color:var(--good)}
+
+.tpl-presenter-mode-reveal .slide-body{justify-content:center}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal" data-interactive>
+<div class="deck">
+
+<section class="slide" data-title="价值：四件事，一次做对">
+  <header class="slide-head">
+    <p class="kicker">企业上下文的定义与价值主张</p>
+    <h2 class="h2">企业上下文的主要价值</h2>
+  </header>
+
+  <div class="slide-body">
+
+  <div class="val">
+    <div class="vc"><span class="k">VALUE 01</span><b>效率提升</b><p class="d">口径说明、数据接入、权限控制<em>只做一次</em>，新 Agent 接入只需对接一个统一入口，不再每个项目重做。</p>
+      <figure class="news"><a href="https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/" target="_blank" rel="noopener"><img src="../assets/evidence/news-01-efficiency-aws.png" alt="AWS News Blog · 2026-12-02 首页截图"></a></figure>
+      <div class="src"><a href="https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/" target="_blank" rel="noopener">AWS News Blog · 2026-12-02 ↗</a></div>
+    </div>
+    <div class="vc"><span class="k">VALUE 02</span><b>数据一致</b><p class="d">指标、组织、数据源<em>全公司一个说法</em>。两个 Agent 不会给出两个数，管理层敢用 Agent 的结果做决策。</p>
+      <figure class="news"><a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology" target="_blank" rel="noopener"><img src="../assets/evidence/news-02-consistency-databricks.png" alt="Databricks · Genie Ontology 文档 首页截图"></a></figure>
+      <div class="src"><a href="https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology" target="_blank" rel="noopener">Databricks · Genie Ontology 文档 ↗</a></div>
+    </div>
+    <div class="vc"><span class="k">VALUE 03</span><b>安全可控</b><p class="d">权限<em>沿用现有系统规则</em>，不另建一套；Agent 看到的等于这个人有权看的，每次访问可追溯。</p>
+      <figure class="news"><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp" target="_blank" rel="noopener"><img src="../assets/evidence/news-03-security-snowflake.png" alt="Snowflake · Cortex Agents MCP 文档 首页截图"></a></figure>
+      <div class="src"><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp" target="_blank" rel="noopener">Snowflake · Cortex Agents MCP 文档 ↗</a></div>
+    </div>
+    <div class="vc"><span class="k">VALUE 04</span><b>可信可查</b><p class="d">每个回答附<em>口径、范围、来源</em>三要素，能追到定义、追到数据、追到责任人。</p>
+      <figure class="news"><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-intelligence" target="_blank" rel="noopener"><img src="../assets/evidence/news-04-trust-snowflake.png" alt="Snowflake · Snowflake Intelligence 文档 首页截图"></a></figure>
+      <div class="src"><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-intelligence" target="_blank" rel="noopener">Snowflake · Snowflake Intelligence 文档 ↗</a></div>
+    </div>
+  </div>
+
+  <div class="before-after">
+    <div class="hd"><div>价值点</div><div>今天</div><div>有企业上下文</div></div>
+    <div class="r"><div>AI 结果可信</div><div class="b">Agent 给估算值，口径不明，不敢用；要准确数还得人工捞表对账。</div><div class="a"><b>自然语言直接得到准确数，附口径与来源，秒级响应。</b></div></div>
+    <div class="r"><div>业务运营效率</div><div class="b">各自写口径、接数据、配权限，周期以月计，做完也不和别人互通。</div><div class="a"><b>对接一个统一入口即可获得公司级业务常识，周期以周计。</b></div></div>
+    <div class="r"><div>跨产品的一致性</div><div class="b">会议前 30 分钟先吵“哪份数是对的”，各拿各的报表。</div><div class="a"><b>同一套定义，数据争议消失，直接谈业务。</b></div></div>
+    <div class="r"><div>安全审计</div><div class="b">权限散在各 Agent 代码里，说不清谁看过什么。</div><div class="a"><b>统一入口、统一留痕，审计有据。</b></div></div>
+  </div>
+
+  </div>
+
+  <div class="deck-footer"><span class="mono">价值 · 四件事一次做对</span><span class="slide-number" data-current="4" data-total="11"></span></div>
+  <aside class="notes">
+    <p>价值四条，对应上一页的四个代价。<strong>省投入</strong>：从每个项目做一遍变成全公司做一遍。<strong>口径一致</strong>：同一个问题任何 Agent 答案一致，管理层才敢用。<strong>安全可控</strong>：权限沿用现有规则，零重建，泄露面不随 Agent 数量放大。<strong>可信可查</strong>：每个回答能追到定义、数据、责任人。</p>
+    <p>下面表格是领导熟悉的四个场景在今天和有了上下文之后的差别。重点讲第一行和第三行：<strong>领导问数从"不敢用"到"直接用"，跨部门会议从"先吵口径"到"直接谈业务"</strong>。</p>
+    <p>底部是埃森哲在 Snowflake 峰会上公开的客户案例数字，可以作为收益参照。这些数字是别家统一数据底座的效果，我们做上下文层的收益形态类似，具体数字要在阶段一用实测校准。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+</body>
+</html>

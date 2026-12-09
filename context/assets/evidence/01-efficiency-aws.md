@@ -1,0 +1,3 @@
+- source: AWS News Blog, 2026-12-02
+- url: https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/
+- quote: Today, companies try to give agents that context through Markdown files, steering files, prompts, or agent skills, each written by hand for a single agent... Each agent starts from scratch and repeats the same mistakes.

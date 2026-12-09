@@ -1,0 +1,3 @@
+- source: Snowflake Docs · Cortex Agents MCP
+- url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp
+- quote: A tool returns only what the calling role can read, so decide what each tool may return before you expose it.

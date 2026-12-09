@@ -1,0 +1,3 @@
+- source: AWS News Blog, 2026-12-02
+- url: https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/
+- quote: Before AWS Context, our agents only had raw data, so just 54% of their answers were right... raised accuracy to 89% in early testing and up to 97% after corrections.

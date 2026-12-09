@@ -1,0 +1,3 @@
+- source: Snowflake Docs · Snowflake Intelligence
+- url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/snowflake-intelligence
+- quote: Snowflake Intelligence

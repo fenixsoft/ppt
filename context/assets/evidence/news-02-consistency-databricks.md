@@ -1,0 +1,3 @@
+- source: Microsoft Learn · Databricks Genie Ontology, 2026-12-02
+- url: https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology
+- quote: Genie Ontology

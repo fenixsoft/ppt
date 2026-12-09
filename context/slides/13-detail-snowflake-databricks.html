@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>06 · 业界洞察：Snowflake / Databricks</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* P4 · Snowflake / Databricks：与 P3 完全相同的 .insight 骨架与尺寸 */
+.tpl-presenter-mode-reveal .sf-db .band { padding: 7px 11px; }
+.tpl-presenter-mode-reveal .sf-db .bt { font-size: 13.5px; }
+.tpl-presenter-mode-reveal .sf-db .chip { font-size: 12px; }
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo .vendor{border:1px dashed var(--border-strong);border-radius:8px;padding:7px 10px;background:var(--surface)}
+.duo .vendor .vt{font-size:13px;font-weight:700;color:var(--text-1);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.duo .vendor .vt .tag{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--text-3)}
+.duo .vendor p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-2)}
+.duo .vendor p em{font-style:normal;color:var(--accent-2);font-weight:600}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal" data-interactive>
+<div class="deck">
+
+<section class="slide" data-title="P4 · 业界洞察：Snowflake / Databricks">
+  <header class="slide-head">
+    <p class="kicker"><b>P4</b> · 业界洞察 · 风格二</p>
+    <h2 class="h2">Snowflake / Databricks：<span class="accent">平台内的语义层 + 受治理的 MCP 出口</span></h2>
+  </header>
+
+  <div class="slide-body">
+
+  <div class="insight">
+    <div class="summary">
+      <div><b>一句话：</b>两者都把企业上下文<b>长在数据平台内部</b>，语义模型 / 本体与数据同处一个治理域，权限天然继承；再通过<b>平台托管的 MCP 服务</b>把“受治理的上下文”开放给外部任何 Agent。<b>Snowflake</b> 叫 Agentic Control Plane，<b>Databricks</b> 叫 Genie Ontology。</div>
+      <div class="src">来源：Snowflake × Accenture 博客 2026-06 · Summit 主题演讲<br>Databricks 新闻稿 2026-06 · Genie Ontology / MCP 文档</div>
+    </div>
+
+    <div class="arch">
+      <span class="cap">ARCHITECTURE · 左 Snowflake / 右 Databricks，同一骨架</span>
+
+      <div class="band dark">
+        <div class="bt">外部任何 Agent · 通过托管 MCP 调用<span class="tag">CONSUME</span></div>
+        <div class="duo">
+          <div class="vendor"><div class="vt">Snowflake<span class="tag">MCP SERVER</span></div><p>Cortex Analyst · Cortex Search · Cortex Agents + 自定义工具 / SQL；<em>工具只返回调用角色能读的内容</em>；OAuth，按工具 RBAC</p></div>
+          <div class="vendor"><div class="vt">Databricks<span class="tag">GENIE ONE MCP</span></div><p><em>system.ai.genie_one_mcp</em>（Unity Gateway 托管）：genie_ask · poll · get_query_result · cancel · view_ask；每次调用集中策略与审计</p></div>
+        </div>
+      </div>
+
+      <div class="arrow-v">▲ 权限继承：同一套 RBAC / 行级策略 / 列级掩码，对人和 Agent 一视同仁</div>
+
+      <div class="band hot">
+        <div class="bt">上下文层 · 平台原生<span class="tag hot">CONTEXT</span></div>
+        <div class="duo">
+          <div class="vendor"><div class="vt">Snowflake · Agentic Control Plane<span class="tag">GOVERNED</span></div><p><em>Horizon Context</em>（结构 / 运营 / 语义 / 行为四层）· <em>Semantic Views</em>（逻辑表、事实、指标、维度，YAML）· Accenture Context Graph 补行业语义、KPI 体系、决策框架、政策护栏</p></div>
+          <div class="vendor"><div class="vt">Databricks · Genie Ontology<span class="tag">SELF-IMPROVING</span></div><p><em>建模知识</em>：metric views、domains、Pages、认证（Unity Catalog 治理）+ <em>学习知识</em>：从资产与使用中自动抽取 snippet（定义、权威源、业务规则），带权威分与新鲜度</p></div>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip wide">Snowflake：CoWork（原 Snowflake Intelligence，知识工作者 Agent）· CoCo（编码 Agent）</span>
+          <span class="chip wide">Databricks：Genie One / Genie Code 搜索同一本体 · Ontology Manager · 2026-11-10 GA</span>
+        </div>
+      </div>
+
+      <div class="arrow-v">▲ 数据在平台内；语义模型即元数据，Agent 读定义后生成 SQL</div>
+
+      <div class="band sf-db">
+        <div class="bt">数据平台 · 统一治理域<span class="tag">DATA + GOVERNANCE</span></div>
+        <div class="duo">
+          <div class="vendor"><div class="vt">Snowflake<span class="tag">AI DATA CLOUD</span></div><p>全量数据 + Openflow 入口 + Horizon Catalog（权限 / 血缘）；Natoma 收购 → MCP 网关在工具调用层施加身份、策略与审计</p></div>
+          <div class="vendor"><div class="vt">Databricks<span class="tag">LAKEHOUSE</span></div><p>Unity Catalog（metric views 为核心，2026-04 GA，核心开源进 Spark）；连接 50+ 应用（Drive、Jira、Slack、Confluence、SharePoint）</p></div>
+        </div>
+        <p class="desc">定位：Snowflake “Agent 时代的神经系统 / 数据操作系统”，模型可换、数据入口不换；Databricks “以受治理的企业数据而非文档或嵌入作为事实基准”</p>
+      </div>
+
+      <div class="legend"><span><i class="dark"></i>消费侧</span><span><i class="hot"></i>上下文层</span><span><i></i>数据平台</span><span>前提：数据先进入平台，上下文才有治理基座</span></div>
+    </div>
+
+    <div class="points">
+      <div class="pt hot"><b><span class="n">01</span>上下文长在数据平台里</b><p>语义模型 / 本体与数据同域，<em>权限、血缘、审计天然继承</em>；不需要把权限“复制”到上下文层。</p></div>
+      <div class="pt"><b><span class="n">02</span>语义层是核心，但走两条路</b><p>Snowflake：<em>显式建模</em>（Semantic Views + 行业本体）；Databricks：<em>建模 + 自动学习</em>（snippet 带权威分，建模知识优先）。</p></div>
+      <div class="pt"><b><span class="n">03</span>托管 MCP 作为唯一出口</b><p>每次调用集中策略、细粒度授权、全量审计；Genie One MCP 推荐<em>代表用户（OAuth）</em>，结果按用户权限裁剪。</p></div>
+      <div class="pt"><b><span class="n">04</span>自带的 Agent 即首批消费者</b><p>CoWork / CoCo、Genie One / Genie Code 都是上下文层上的应用，<em>先在自家 Agent 上验证，再开放给外部</em>。</p></div>
+      <div class="pt"><b><span class="n">05</span>边界</b><p>前提是<em>数据先进平台</em>；跨平台源靠连接器 / Openflow 接入，治理基座仍在平台内。对外承诺：Genie 基准 91% 通过、token 不到一半（厂商标称）。</p></div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="deck-footer"><span class="mono">P4 · 业界洞察 · Snowflake / Databricks</span><span class="mono" style="color:var(--accent-2)">点击任意位置返回 ↩</span></div>
+  <aside class="notes">
+    <p>第二种风格，Snowflake 和 Databricks。它们的思路和 AWS 不同：<strong>上下文长在数据平台内部</strong>，语义模型、本体和数据在同一个治理域里，权限天然继承，然后通过平台托管的 MCP 把"受治理的上下文"开放给任何 Agent。</p>
+    <p>Snowflake 的叫法是 Agentic Control Plane。Sridhar 在 Summit 上说 Agentic 企业需要四个组件：全量自有数据、多类模型、现有业务应用、以及 Agentic 控制平面，最后一个管协调、治理、把意图翻译成受治理的行动。产品上是 Horizon Context 加 Semantic Views，Accenture 的 Context Graph 补行业语义和决策框架。</p>
+    <p>Databricks 叫 Genie Ontology，是"一张关于组织所有知识的网"。它分两类知识：<strong>建模知识</strong>是你在 Unity Catalog 里定义、认证的；<strong>学习知识</strong>是从资产和使用中自动抽取的 snippet，带权威分和新鲜度，建模知识优先。这个"自我改进"是它和 Snowflake 显式建模的最大区别。</p>
+    <p>两者共同的边界是前提：<strong>数据得先进平台</strong>。这对华为的启示很直接，下一页对比。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+<script>
+/* 隐藏详解页：点击任意位置返回。先做缩小动画，再让壳翻回 #5。
+ * 页面在壳的 iframe 里，用 postMessage 把导航请求交给壳（preview-nav）。 */
+(function(){
+  var going=false;
+  function back(){
+    if(going) return; going=true;
+    var slide=document.querySelector('.slide');
+    slide.style.transition='transform .32s cubic-bezier(.4,0,.2,1), opacity .32s';
+    slide.style.transformOrigin='50% 40%';
+    slide.style.transform='scale(.6)'; slide.style.opacity='0';
+    setTimeout(function(){
+      try{ parent.postMessage({type:'preview-nav', back:true}, '*'); }catch(e){}
+    }, 300);
+  }
+  document.addEventListener('click', back);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'||e.key==='Backspace') back(); });
+  /* 再次进入本页时复位（上次返回动画留下的 inline transform/opacity 要清掉） */
+  function restore(){
+    going=false;
+    var sl=document.querySelector('.slide');
+    sl.style.transition=''; sl.style.transform=''; sl.style.opacity='';
+  }
+  window.addEventListener('message', function(e){ if(e.data && e.data.type==='slide-show') restore(); });
+  restore();
+})();
+</script>
+</body>
+</html>

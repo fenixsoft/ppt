@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>06 · 领导认可的观点</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 左：领导对话原始截图（依据）；右：总结 */
+.v{display:grid;grid-template-columns:auto 1fr;gap:26px;margin-top:6px;align-items:start}
+.shot{margin:0;border:1px solid var(--border);border-radius:12px;background:#fff;overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;padding:8px;height:800px;align-self:start}
+.shot img{height:100%;width:auto;display:block;border-radius:4px}
+.cap{margin:8px 2px 0;font-size:13px;color:var(--text-3)}
+.sum{display:flex;flex-direction:column;gap:16px;height:800px}
+.vw{border:1px solid var(--border);border-top:4px solid var(--accent-2);border-radius:12px;background:var(--surface);padding:22px 24px 18px;display:flex;flex-direction:column;flex:1}
+.vw .n{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--accent-2)}
+.vw h3{margin:8px 0 18px;font-size:26px;line-height:1.3;color:var(--text-1)}
+.vw h3 em{font-style:normal;color:var(--accent-2)}
+.pts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.pts li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline;font-size:17px;line-height:1.55;color:var(--text-2)}
+.pts li::before{content:"";grid-column:1;grid-row:1;width:8px;height:8px;border-radius:2px;background:var(--accent-2);align-self:center}
+.pts li b{grid-column:1;grid-row:1;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--text-3);padding-left:14px}
+.pts li{grid-template-columns:66px 1fr}
+.pts li b{padding-left:16px}
+.pts li{position:relative}
+.src{margin:auto 0 0;padding-top:10px;font-size:12.5px;color:var(--text-3)}
+.src b{color:var(--text-2)}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal">
+<div class="deck">
+
+<section class="slide" data-title="领导认可的观点">
+  <header class="slide-head">
+    <p class="kicker">领导观点</p>
+    <h2 class="h2">对 Snoflake ACP 的讨论：数据比软件重要；做神经系统而非大脑</h2>
+  </header>
+
+  <div class="slide-body">
+
+  <div class="v">
+    <figure class="shot">
+      <img src="../assets/leader-chat.png" alt="2026 年 6 月 2 日群聊记录：Snowflake 差异化定位、AI 时代神经系统隐喻、Agentic 企业四大核心组成">
+    </figure>
+    <figcaption class="cap" style="grid-column:1">原始讨论记录 · 2026-06-02</figcaption>
+
+    <div class="sum" style="grid-column:2;grid-row:1 / span 2">
+      <div class="vw">
+        <span class="n">观点一</span>
+        <h3>相比起软件和 Agent，<em>数据更加重要</em></h3>
+        <ul class="pts">
+          <li><b>认知</b>真正无法被 AI 替代的是数据，软件可能用完即弃</li>
+          <li><b>升级</b>数据仓库 → 数据云：连接、共享、治理、使用</li>
+          <li><b>愿景</b>覆盖全量数据的企业网络：CRM、ERP、行为、日志、伙伴</li>
+        </ul>
+        <p class="src"><b>来源：</b>Snowflake 差异化定位</p>
+      </div>
+      <div class="vw">
+        <span class="n">观点二</span>
+        <h3>相比起大脑（模型）和手脚（应用），<em>要先做神经系统</em></h3>
+        <ul class="pts">
+          <li><b>定位</b>大脑是模型、手脚是软件，都不做；做数据连接与治理</li>
+          <li><b>逻辑</b>模型几个月换一代，企业数据不迁，入口有长期价值</li>
+          <li><b>组成</b>全量数据 + 多类模型 + 业务应用 + Agentic 控制平面</li>
+        </ul>
+        <p class="src"><b>来源：</b>Snowflake CEO · Summit 2026</p>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="deck-footer"><span class="mono">定调 · 领导认可的观点</span><span class="slide-number" data-current="5" data-total="11"></span></div>
+  <aside class="notes">
+    <p>这一页是定调。左边是 6 月 2 日的原始讨论记录，右边是从中提炼的两个观点。</p>
+    <p><strong>观点一，软件不重要，数据重要。</strong>真正无法被 AI 替代的是数据而不是软件，软件甚至可能是用完即弃的。所以战略上要从"数据仓库"走向"数据云"，解决的是连接、共享、治理和使用，不是存储。愿景是一张覆盖企业全量数据的网。</p>
+    <p><strong>观点二，不做大脑和手脚，做神经系统。</strong>模型是大脑，软件是手脚，我们不碰；我们做神经系统，也就是数据的连接与治理。逻辑很硬：模型几个月换一代，但企业数据不迁，掌握数据入口的人有长期价值。Snowflake CEO 把 Agentic 企业拆成四个组成部分，最后一个"控制平面"正是协调数据、模型和应用的那一层。</p>
+    <p>这两个观点合起来，就是下一页要讲的"企业上下文"的位置：<strong>它是神经系统中把数据变成 Agent 可用知识的那一段</strong>。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+</body>
+</html>

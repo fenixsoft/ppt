@@ -1,0 +1,3 @@
+- source: Snowflake Docs · Cortex Agents MCP
+- url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp
+- quote: Snowflake-managed MCP server

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>05 · 业界洞察：AWS Context</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* P3 · AWS Context：上方摘要，左架构图，右关键点。骨架 .insight 与 P4 完全一致 */
+.tpl-presenter-mode-reveal .aws-src .band { padding: 7px 11px; }
+.tpl-presenter-mode-reveal .aws-src .bt { font-size: 13.5px; }
+.tpl-presenter-mode-reveal .aws-src .chip { font-size: 12px; }
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal" data-interactive>
+<div class="deck">
+
+<section class="slide" data-title="P3 · 业界洞察：AWS Context">
+  <header class="slide-head">
+    <p class="kicker"><b>P3</b> · 业界洞察 · 风格一</p>
+    <h2 class="h2">AWS Context：<span class="accent">把企业映射成一张“上下文图”，Agent 用 MCP 来查</span></h2>
+  </header>
+
+  <div class="slide-body">
+
+  <div class="insight">
+    <div class="summary">
+      <div><b>一句话：</b>AWS Context 连接数据与知识所在的源头，自动构建一张 <b>Context Graph</b>：术语是什么意思、数字怎么算、哪些规则适用；任何 Agent 通过 <b>MCP 工具</b>搜索图、多源检索、并直接查询源数据，不复制数据。2026-06 预览，<b>2026-12-01 GA</b>。</div>
+      <div class="src">来源：AWS What's New 2026-12-01<br>AWS Context User Guide（架构 / 资源 / MCP）</div>
+    </div>
+
+    <div class="arch">
+      <span class="cap">ARCHITECTURE · 从源系统到 Agent</span>
+
+      <div class="band dark">
+        <div class="bt">任何 Agent（Bedrock AgentCore · Amazon Quick · Strands · Kiro · Claude Code / Cursor 插件 …）<span class="tag">CONSUME</span></div>
+        <div class="chips">
+          <span class="chip">context___SearchAgentContext</span><span class="chip">context___TraverseAgentContext</span>
+          <span class="chip">context___AgenticRetrieve</span><span class="chip">context___ExecuteSql</span><span class="chip">context___RetrieveKnowledgeBase</span><span class="chip">context___PutTrace</span>
+        </div>
+        <p class="desc">托管 MCP Server（Streamable HTTP）· SDK / API · 每次回答可回溯到源、关系与路径</p>
+      </div>
+
+      <div class="arrow-v">▲ 身份感知：携带终端用户身份访问源</div>
+
+      <div class="band hot">
+        <div class="bt">Agent Context（独立 ARN，每账户最多 20 个）<span class="tag hot">CONTEXT GRAPH</span></div>
+        <div class="row3">
+          <div><div class="bt" style="font-size:13px;color:var(--accent-2)">Ontology 本体</div><p class="desc">类 + 关系类型；内置 Enterprise / Business Process / Data 三套系统本体；可导入 OWL / RDF-Turtle</p></div>
+          <div><div class="bt" style="font-size:13px;color:var(--accent-2)">Context Graph 图</div><p class="desc">数据节点（表 / 列 / 文档）+ 本体类型节点 + 派生节点（连接 / Join 发现）；有类型的边</p></div>
+          <div><div class="bt" style="font-size:13px;color:var(--accent-2)">定制与策展</div><p class="desc">数据字典、经验证的查询示例、检索指令；每次变更 = 变更集 → 策略自动通过 / 人审 / 丢弃</p></div>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip wide">后台任务：实体消解 · 陈旧检测 · 反馈分析</span>
+          <span class="chip wide">Context Ontology Accelerator：AI 起草本体的，专家逐项审批，可导入</span>
+        </div>
+      </div>
+
+      <div class="arrow-v">▲ 索引元数据与文档（Iceberg / S3 Tables）；取数时直接查询源</div>
+
+      <div class="band aws-src">
+        <div class="bt">数据与知识源 · 原地连接<span class="tag">SOURCES</span></div>
+        <div class="row3">
+          <div><div class="bt" style="font-size:13px">结构化 · AWS 原生</div><div class="chips"><span class="chip">Glue Data Catalog</span><span class="chip">S3 Tables</span><span class="chip">Redshift</span><span class="chip">DynamoDB</span><span class="chip">Aurora PG</span><span class="chip">RDS Oracle</span></div></div>
+          <div><div class="bt" style="font-size:13px">第三方目录 · 预览</div><div class="chips"><span class="chip">Databricks UC</span><span class="chip">Snowflake</span><span class="chip">RDS MySQL / SQL Server</span><span class="chip">Salesforce</span></div></div>
+          <div><div class="bt" style="font-size:13px">非结构化 · via Bedrock KB</div><div class="chips"><span class="chip">SharePoint</span><span class="chip">Confluence</span><span class="chip">Google Drive</span><span class="chip">ServiceNow</span><span class="chip">Box / Dropbox</span></div></div>
+        </div>
+        <p class="desc">权限：IAM 管访问；Lake Formation 细粒度控制在查询时生效；Snowflake / Unity Catalog 策略、Bedrock KB 文档 ACL 复制到节点上</p>
+      </div>
+
+      <div class="legend"><span><i class="dark"></i>消费侧</span><span><i class="hot"></i>上下文层</span><span><i></i>源系统</span><span>定价：$0.04 / agent unit · 图存储 $5 / GB·月 · AWS 源建图免费</span></div>
+    </div>
+
+    <div class="points">
+      <div class="pt hot"><b><span class="n">01</span>图优先：先有本体，再有图</b><p>Ontology 定义类与关系类型，图在其上生长。背景任务持续做实体消解、陈旧检测，<em>图是活的，不是一次性建的</em>。</p></div>
+      <div class="pt"><b><span class="n">02</span>数据不搬家，查询下推</b><p>只索引元数据与文档；需要数据时 <em>直接查源</em>（含只读 SQL）。身份透传到每个源，<em>源端权限原样生效</em>。</p></div>
+      <div class="pt"><b><span class="n">03</span>策展策略：变更集 + 人审</b><p>任何修改都是变更集，策略决定自动通过、<em>人工审核</em>或丢弃。 Ontology Accelerator 用 AI 起草、专家逐项审批。</p></div>
+      <div class="pt"><b><span class="n">04</span>开放消费：任何 MCP 客户端</b><p>6 个核心工具覆盖搜索 / 遍历 / 检索 / 执行 / 追溯；Amazon Quick 已按 ARN 直接消费 Agent Context。</p></div>
+      <div class="pt"><b><span class="n">05</span>边界</b><p>GA 仅 us-east-1 / us-west-2 / eu-west-1；20 个 Agent Context / 账户；Glue 源事件驱动刷新，第三方目录<em>仅每日同步</em>。</p></div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="deck-footer"><span class="mono">P3 · 业界洞察 · AWS Context</span><span class="mono" style="color:var(--accent-2)">点击任意位置返回 ↩</span></div>
+  <aside class="notes">
+    <p>第一种风格，AWS Context，12 月 1 日刚 GA。核心思路是<strong>把企业映射成一张图</strong>：先定义本体，说清楚有哪些类、类之间有什么关系，然后在数据源上自动生长出 Context Graph。图的节点是表、列、文档和本体类型，边是有类型的。</p>
+    <p>左边从下往上看：最下面是源系统，结构化、非结构化、第三方目录都在原地连接，<strong>数据不搬家</strong>；中间是 Agent Context，包含本体、图和定制三块，每次变更都是变更集，由策展策略决定自动通过、人审还是丢弃；最上面是任何 MCP 客户端，六个工具覆盖搜索、遍历、检索、执行、追溯。</p>
+    <p>右边五个关键点里，我想强调两个。第一，<strong>身份感知</strong>：终端用户的身份透传到每个源，Lake Formation 的细粒度权限在查询时生效，不是把权限复制一份到图里。第二，<strong>图是活的</strong>：后台任务持续做实体消解、陈旧检测和反馈分析，不是一次性建完的东西。</p>
+    <p>边界也要看到：目前只有三个区域，每个账户最多 20 个 Agent Context，第三方目录每天才同步一次。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+<script>
+/* 隐藏详解页：点击任意位置返回。先做缩小动画，再让壳翻回 #5。
+ * 页面在壳的 iframe 里，用 postMessage 把导航请求交给壳（preview-nav）。 */
+(function(){
+  var going=false;
+  function back(){
+    if(going) return; going=true;
+    var slide=document.querySelector('.slide');
+    slide.style.transition='transform .32s cubic-bezier(.4,0,.2,1), opacity .32s';
+    slide.style.transformOrigin='50% 40%';
+    slide.style.transform='scale(.6)'; slide.style.opacity='0';
+    setTimeout(function(){
+      try{ parent.postMessage({type:'preview-nav', back:true}, '*'); }catch(e){}
+    }, 300);
+  }
+  document.addEventListener('click', back);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'||e.key==='Backspace') back(); });
+  /* 再次进入本页时复位（上次返回动画留下的 inline transform/opacity 要清掉） */
+  function restore(){
+    going=false;
+    var sl=document.querySelector('.slide');
+    sl.style.transition=''; sl.style.transform=''; sl.style.opacity='';
+  }
+  window.addEventListener('message', function(e){ if(e.data && e.data.type==='slide-show') restore(); });
+  restore();
+})();
+</script>
+</body>
+</html>

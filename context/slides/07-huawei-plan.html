@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>07 · 华为企业上下文建设方案</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+.hw{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr);gap:20px;flex:1;min-height:0;margin-top:6px}
+.fig{margin:0;border:1px solid var(--border);border-radius:12px;background:#fff;padding:12px;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden}
+.fig svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.plan-side{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.card{border:1px solid var(--border);border-top:4px solid #8898aa;border-radius:12px;background:var(--surface);padding:16px 20px;flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.card .t{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--text-3);margin-bottom:8px}
+.card b{display:block;font-size:18px;color:var(--text-1);margin-bottom:6px;line-height:1.3}
+.card p{margin:0;font-size:15px;line-height:1.6;color:var(--text-2);width:auto;min-width:0}
+.card p em{font-style:normal;color:var(--text-1);font-weight:600}
+.chain{display:flex;flex-direction:column;align-items:center;gap:3px;margin:8px 0 12px}
+.chain .st{font-family:var(--font-mono,monospace);font-size:12px;font-weight:600;white-space:nowrap;padding:4px 12px;border-radius:7px;border:1px solid color-mix(in srgb,#8898aa 55%,var(--surface));background:var(--surface-2);color:var(--text-2)}
+.chain .ar{font-family:var(--font-mono,monospace);font-size:12px;font-weight:700;color:var(--text-3);line-height:1.1}
+.chain .st.out{background:#64748b;border-color:#64748b;color:#fff}
+.tpl-presenter-mode-reveal .slide-body{justify-content:flex-start}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal">
+<div class="deck">
+
+<section class="slide" data-title="华为企业上下文建设方案">
+  <header class="slide-head">
+    <p class="kicker">建议方案</p>
+    <h2 class="h2">企业上下文的建设：华为的企业上下文建设方案从全局看是逻辑统一，局部看是物理统一</h2>
+  </header>
+
+  <div class="slide-body">
+    <div class="hw">
+      <figure class="fig">
+        <svg viewBox="0 0 1180 660" preserveAspectRatio="xMidYMid meet" aria-label="华为企业上下文建设架构：企业统一语义层横跨在各域之上，只读各域元数据，支撑跨域 Agent；每个域内部数据入本域湖仓、语义层长在湖仓之上，本域 Agent 在域内闭环">
+          <defs>
+            <marker id="hDn" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8898aa"/></marker>
+            <marker id="hUp" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#1d4ed8"/></marker>
+            <marker id="hG" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#8898aa"/></marker>
+          </defs>
+
+          <!-- ===== 顶部：跨域 Agent（只接全局层） ===== -->
+          <text x="24" y="26" font-family="Noto Sans SC,sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">跨域 Agent 任务</text>
+          <rect x="24" y="36" width="1132" height="40" rx="8" fill="#1d4ed8"/>
+          <text x="590" y="61" font-family="Noto Sans SC,sans-serif" font-size="13.5" font-weight="600" fill="#fff" text-anchor="middle">“2026 年终端 BG 亚太区的收入是多少？”　·　财经 + 组织 + 销售 数据要一起看</text>
+          <path d="M590,100 L590,80" stroke="#1d4ed8" stroke-width="2.2" fill="none" marker-end="url(#hUp)"/>
+
+          <!-- ===== 全局：企业统一语义层（方案一） ===== -->
+          <rect x="24" y="102" width="1132" height="158" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+          <rect x="24" y="102" width="1132" height="158" rx="10" fill="none" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>
+          <text x="44" y="128" font-family="Noto Sans SC,sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">全局 · 企业上下文</text>
+          <text x="1138" y="128" font-family="Inter,Noto Sans SC,sans-serif" font-size="11.5" font-weight="700" fill="#8898aa" text-anchor="end">方案一 · 逻辑统一</text>
+          <g font-family="Inter,Noto Sans SC,sans-serif" font-size="12" text-anchor="middle">
+            <rect x="44" y="140" width="354" height="30" rx="6" fill="#f0f4fb" stroke="#1d4ed8" stroke-width="1"/><text x="221" y="159" fill="#1d4ed8">统一规划</text>
+            <rect x="413" y="140" width="354" height="30" rx="6" fill="#f0f4fb" stroke="#1d4ed8" stroke-width="1"/><text x="590" y="159" fill="#1d4ed8">统一存储</text>
+            <rect x="782" y="140" width="354" height="30" rx="6" fill="#f0f4fb" stroke="#1d4ed8" stroke-width="1"/><text x="959" y="159" fill="#1d4ed8">统一治理</text>
+            <rect x="44" y="178" width="1092" height="28" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.2"/><text x="590" y="196" fill="#425466">业务对象语义化由对应领域承接</text>
+          </g>
+          <text x="44" y="240" font-family="Noto Sans SC,sans-serif" font-size="11.5" fill="#425466">本体 + 企业上下文图：只索引各域元数据与文档，不复制数据　·　支撑跨域 Agent 任务</text>
+          <text x="1138" y="240" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#8898aa" text-anchor="end">表 / 列 / 文档成为节点，图在各域之上自动生长</text>
+
+          <!-- 全局 ⇢ 各域：只读元数据（虚线灰）。下方整体下移 40，给全局卡片留出高度 -->
+          <g transform="translate(0,40)">
+          <g stroke="#8898aa" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#hG)">
+            <path d="M208,258 L208,224"/><path d="M590,258 L590,224"/><path d="M972,258 L972,224"/>
+          </g>
+          <text x="1000" y="246" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#8898aa">只读元数据</text>
+
+          <!-- ===== 局部：三个域，各自是方案二 ===== -->
+          <!-- 域 1 财经（方案二：语义层嵌在湖仓内） -->
+          <g>
+            <rect x="24" y="262" width="368" height="300" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="40" y="286" font-family="Noto Sans SC,sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">局部 · 财经</text>
+            <text x="376" y="286" font-family="Inter,Noto Sans SC,sans-serif" font-size="10.5" font-weight="700" fill="#8898aa" text-anchor="end">方案二 · 物理统一</text>
+            <rect x="40" y="298" width="336" height="40" rx="6" fill="#1d4ed8"/>
+            <text x="208" y="316" font-family="Noto Sans SC,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">本域 Agent · 域内闭环</text>
+            <text x="208" y="331" font-family="Noto Sans SC,sans-serif" font-size="10" fill="rgba(255,255,255,.8)" text-anchor="middle">“财经收入是多少？”　不出域</text>
+            <rect x="40" y="350" width="336" height="92" rx="6" fill="#f0f3f7" stroke="#425466" stroke-width="1.2"/>
+            <text x="50" y="367" font-family="Noto Sans SC,sans-serif" font-size="11.5" font-weight="600" fill="#425466">财经湖仓（数据入湖）</text>
+            <rect x="50" y="376" width="316" height="54" rx="5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="208" y="398" font-family="Inter,Noto Sans SC,sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">财经语义层</text>
+            <text x="208" y="417" font-family="Noto Sans SC,sans-serif" font-size="10.5" fill="#8898aa" text-anchor="middle">长在本域湖仓之上</text>
+            <rect x="40" y="456" width="336" height="30" rx="6" fill="#fff" stroke="#8898aa" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="208" y="475" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#8898aa" text-anchor="middle">ERP · 财经系统 · 总账</text>
+            <path d="M208,454 L208,444" stroke="#8898aa" stroke-width="1.6" fill="none" marker-end="url(#hUp)"/>
+            <path d="M208,348 L208,340" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#hUp)"/>
+            <text x="208" y="516" font-family="Noto Sans SC,sans-serif" font-size="10.5" fill="#8898aa" text-anchor="middle">源 → 入湖 → 语义层 → 本域 Agent</text>
+            <rect x="40" y="530" width="336" height="22" rx="4" fill="#f0f4fb"/>
+            <text x="208" y="545" font-family="Noto Sans SC,sans-serif" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">领域承接：财经业务对象语义化</text>
+          </g>
+          <!-- 域 2 采购（方案二） -->
+          <g>
+            <rect x="406" y="262" width="368" height="300" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="422" y="286" font-family="Noto Sans SC,sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">局部 · 采购</text>
+            <text x="758" y="286" font-family="Inter,Noto Sans SC,sans-serif" font-size="10.5" font-weight="700" fill="#8898aa" text-anchor="end">方案二 · 物理统一</text>
+            <rect x="422" y="298" width="336" height="40" rx="6" fill="#1d4ed8"/>
+            <text x="590" y="316" font-family="Noto Sans SC,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">本域 Agent · 域内闭环</text>
+            <text x="590" y="331" font-family="Noto Sans SC,sans-serif" font-size="10" fill="rgba(255,255,255,.8)" text-anchor="middle">“某供应商到货准时率？”　不出域</text>
+            <rect x="422" y="350" width="336" height="92" rx="6" fill="#f0f3f7" stroke="#425466" stroke-width="1.2"/>
+            <text x="432" y="367" font-family="Noto Sans SC,sans-serif" font-size="11.5" font-weight="600" fill="#425466">采购湖仓（数据入湖）</text>
+            <rect x="432" y="376" width="316" height="54" rx="5" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="590" y="398" font-family="Inter,Noto Sans SC,sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">采购语义层</text>
+            <text x="590" y="417" font-family="Noto Sans SC,sans-serif" font-size="10.5" fill="#8898aa" text-anchor="middle">长在本域湖仓之上</text>
+            <rect x="422" y="456" width="336" height="30" rx="6" fill="#fff" stroke="#8898aa" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="590" y="475" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#8898aa" text-anchor="middle">SRM · 采购系统 · 合同</text>
+            <path d="M590,454 L590,444" stroke="#8898aa" stroke-width="1.6" fill="none" marker-end="url(#hUp)"/>
+            <path d="M590,348 L590,340" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#hUp)"/>
+            <text x="590" y="516" font-family="Noto Sans SC,sans-serif" font-size="10.5" fill="#8898aa" text-anchor="middle">源 → 入湖 → 语义层 → 本域 Agent</text>
+            <rect x="422" y="530" width="336" height="22" rx="4" fill="#f0f4fb"/>
+            <text x="590" y="545" font-family="Noto Sans SC,sans-serif" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">领域承接：采购业务对象语义化</text>
+          </g>
+          <!-- 域 3 研发（方案一：不入湖，原地计算） -->
+          <g>
+            <rect x="788" y="262" width="368" height="300" rx="10" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/>
+            <text x="804" y="286" font-family="Noto Sans SC,sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8">局部 · 研发</text>
+            <text x="1140" y="286" font-family="Inter,Noto Sans SC,sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="end">方案一 · 逻辑统一</text>
+            <rect x="804" y="298" width="336" height="40" rx="6" fill="#1d4ed8"/>
+            <text x="972" y="316" font-family="Noto Sans SC,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">本域 Agent · 域内闭环</text>
+            <text x="972" y="331" font-family="Noto Sans SC,sans-serif" font-size="10" fill="rgba(255,255,255,.8)" text-anchor="middle">“某版本还有多少缺陷？”　不出域</text>
+            <rect x="804" y="356" width="336" height="44" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="972" y="375" font-family="Inter,Noto Sans SC,sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">研发语义层（独立建设）</text>
+            <text x="972" y="391" font-family="Noto Sans SC,sans-serif" font-size="10.5" fill="#8898aa" text-anchor="middle">只索引元数据 · 需求 / 缺陷 / 版本</text>
+            <rect x="804" y="422" width="336" height="34" rx="6" fill="#fff" stroke="#8898aa" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <text x="972" y="439" font-family="Noto Sans SC,sans-serif" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">PLM · 代码库 · 项目管理</text>
+            <text x="972" y="466" font-family="Noto Sans SC,sans-serif" font-size="10" fill="#8898aa" text-anchor="middle">数据原地不动 · 不入湖</text>
+            <path d="M972,420 L972,402" stroke="#8898aa" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#hG)"/>
+            <path d="M972,354 L972,340" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#hUp)"/>
+            <text x="972" y="516" font-family="Noto Sans SC,sans-serif" font-size="10.5" fill="#8898aa" text-anchor="middle">只读元数据 → 语义层 → 本域 Agent（查询下推到源）</text>
+            <rect x="804" y="530" width="336" height="22" rx="4" fill="#f0f4fb"/>
+            <text x="972" y="545" font-family="Noto Sans SC,sans-serif" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">领域承接：研发业务对象语义化</text>
+          </g>
+          <text x="24" y="590" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#8898aa">全局层只读各域元数据、不复制数据；域内按领域实际选路线：已建湖仓的走方案二（入湖），未建湖仓的可走方案一（原地计算）</text>
+          <text x="24" y="610" font-family="Noto Sans SC,sans-serif" font-size="11" fill="#1d4ed8">虚线 = 只读元数据（方案一特征）　·　实线 = 数据入湖后在域内取用（方案二特征）　·　箭头方向统一从下向上</text>
+          </g>
+        </svg>
+      </figure>
+
+      <aside class="plan-side">
+        <div class="card">
+          <p class="t">跨域链路 · 走全局层</p>
+          <b>“2026 年终端 BG 亚太区的收入是多少？”</b>
+          <div class="chain">
+            <span class="st">跨域 Agent</span><span class="ar">↑</span>
+            <span class="st">企业统一语义层</span><span class="ar">↑</span>
+            <span class="st">财经 / 组织 / 销售元数据</span><span class="ar">↑</span>
+            <span class="st out">跨域上下文一次拼齐</span>
+          </div>
+          <p>任何单域都答不了；全局层<em>只读元数据、不复制数据</em>。</p>
+        </div>
+        <div class="card local">
+          <p class="t">不跨域链路 · 域内闭环</p>
+          <b>“财经收入是多少？”</b>
+          <div class="chain">
+            <span class="st">本域 Agent</span><span class="ar">↑</span>
+            <span class="st">财经语义层</span><span class="ar">↑</span>
+            <span class="st">财经湖仓</span><span class="ar">↑</span>
+            <span class="st out">答案不出域</span>
+          </div>
+          <p>领域最懂自己的数据，<em>不出域</em>闭环最快；采购“某供应商到货准时率”、研发“某版本还有多少缺陷”同理。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="deck-footer"><span class="mono">建议方案 · 全局方案一，局部方案二</span><span class="slide-number" data-current="7" data-total="11"></span></div>
+  <aside class="notes">
+    <p>上一页讲的是业界两条路线。华为的建议方案是：<strong>全局采用方案一，局部采用方案二</strong>，两张图叠在一起看。</p>
+    <p><strong>局部看，按领域实际选路线。</strong>已经建了湖仓的领域走方案二，语义层长在本域湖仓之上，数据入湖、语义层、本域 Agent 在域内闭环；还没建湖仓的领域可以走方案一，语义层独立建设、只读元数据、查询下推到源、不入湖。不管哪条路线，不跨域的任务都在本域闭环、不出域。</p>
+    <p><strong>全局看，是方案一。</strong>在整个企业之上建一层统一的语义层基础设施，统一规划、统一存储、统一治理，只读各域的元数据，不复制数据。它解决的是跨域问题，比如开头那句"2026 年终端 BG 亚太区的收入"，要把财经、组织、销售的数据放在一起看，任何单一域都答不了。</p>
+    <p><strong>分工的关键：</strong>全局层负责"统一"，但各业务对象的语义化工作由对应领域承接，全局层不替领域定义业务。这样既不重复建设，也不会脱离业务一线。</p>
+    <p>右边两条链路，各用图里现成的例子：跨域的“2026 年终端 BG 亚太区的收入是多少”，跨域 Agent 走全局统一语义层，只读财经、组织、销售的元数据、不复制数据，因为跨域问题需要企业级视角，也只有全局层能答；不跨域的“财经收入是多少”，本域 Agent 查财经语义层、财经湖仓，域内闭环、不出域，因为领域最懂自己的数据，闭环在本域最快。采购的“某供应商交付准时率”、研发的“某版本还有多少缺陷”同理。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+</body>
+</html>

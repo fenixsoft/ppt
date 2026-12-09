@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>04 · 业界已经在做</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+.cons{margin:6px 0 16px;padding:14px 22px;border-left:4px solid var(--accent-2);background:var(--surface-2);border-radius:0 8px 8px 0;font-size:18px;line-height:1.55;color:var(--text-1)}
+.cons b{color:var(--accent-2)}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+.rt{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:16px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.rh{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline}
+.rh .n{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--accent-2);grid-column:1 / -1}
+.rh b{font-size:21px;color:var(--text-1);line-height:1.25}
+.rh .who{font-size:14px;font-weight:600;color:var(--text-3);white-space:nowrap;justify-self:end}
+.pos{margin:0;font-size:15.5px;line-height:1.6;color:var(--text-2)}
+.pos b{color:var(--text-1)}
+.fig{margin:0;border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden;height:370px;padding:10px 12px;display:flex}
+.fig svg{width:100%;height:100%;display:block;flex:1}
+.fig{aspect-ratio:780/345;height:auto}
+.fig img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.pts{margin:0;padding-left:18px;font-size:15px;line-height:1.6;color:var(--text-2);display:flex;flex-direction:column;gap:5px}
+.pts b{color:var(--text-1)}
+.src{margin-top:auto;font-family:var(--font-mono);font-size:12px;color:var(--text-3)}
+.src a{color:var(--accent-2);text-decoration:none;border-bottom:1px dotted var(--accent-2)}
+.verdict{margin-top:16px;padding:13px 20px;border:1.5px solid var(--accent-2);border-radius:10px;background:color-mix(in srgb,var(--accent-2) 5%,var(--surface));font-size:16.5px;line-height:1.6;color:var(--text-2)}
+.verdict b{color:var(--accent-2)}
+.verdict .acc{color:var(--text-1);font-weight:600}
+/* 可点击的架构图：悬停提示 + 点击缩放 */
+.fig.zoomable{cursor:pointer;position:relative;transition:box-shadow .25s,transform .25s}
+.fig.zoomable:hover{box-shadow:0 0 0 2px var(--accent-2),var(--shadow-lg);transform:translateY(-2px)}
+.fig.zoomable::after{content:"点击查看架构详解 ↗";position:absolute;right:10px;bottom:8px;font-family:var(--font-mono);font-size:11.5px;color:var(--accent-2);background:rgba(255,255,255,.9);padding:2px 8px;border-radius:999px;border:1px solid var(--border);opacity:0;transition:opacity .2s}
+.fig.zoomable:hover::after{opacity:1}
+.fig.zooming{transform:scale(1.6)!important;opacity:0;transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .38s;pointer-events:none}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal" data-interactive>
+<div class="deck">
+
+<section class="slide" data-title="业界已经在做">
+  <header class="slide-head">
+    <p class="kicker">业界实践</p>
+    <h2 class="h2">企业上下文的建设：业界有逻辑统一和物理统一两条实现路径</h2>
+  </header>
+
+  <div class="slide-body">
+
+  <div class="cons"><b>共识：</b>Agent 要在企业里真正可用，必须有一层“企业上下文”。AWS、Snowflake、Databricks 在 2026 年都把它作为<b>独立产品或平台核心能力</b>发布。差别只在<b>“数据搬不搬、语义层建在哪”</b>。</div>
+
+  <div class="routes">
+    <div class="rt">
+      <div class="rh"><span class="n">路线一</span><b>不搬数据，语义层独立建设，原地计算</b><span class="who">代表：AWS Context（2026.12）</span></div>
+      <p class="pos">在现有系统<b>之上</b>单独建一层上下文图，只读元数据与文档，数据留在原地；Agent 查图定位、再下推到源系统取数。</p>
+      <div class="fig zoomable" data-goto-src="12-detail-aws.html" role="button" tabindex="0" aria-label="查看 AWS Context 架构详解"><svg viewBox="0 0 792 345" aria-label="路线一：数据留在各源系统，上下文层独立建在源之上，只读元数据；Agent 查图后下推到源取数">
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker>
+    <marker id="a1g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8898aa"/></marker>
+  </defs>
+  <!-- 顶部 Agent（偏左，右侧给回路留通道） -->
+  <rect x="150" y="10" width="230" height="36" rx="6" fill="#1d4ed8"/>
+  <text x="265" y="33" fill="#fff" font-family="Inter,Noto Sans SC,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Agent（任何 MCP 客户端）</text>
+  <!-- 独立的上下文层 -->
+  <rect x="14" y="96" width="666" height="74" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="347" y="119" fill="#1d4ed8" font-family="Inter,Noto Sans SC,sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">企业上下文层（独立建设）</text>
+  <text x="347" y="139" fill="#425466" font-family="Noto Sans SC,sans-serif" font-size="12" text-anchor="middle">本体 + 上下文图：只索引元数据与文档</text>
+  <text x="347" y="157" fill="#8898aa" font-family="Noto Sans SC,sans-serif" font-size="11.5" text-anchor="middle">表 / 列 / 文档成为节点，图在源之上自动生长</text>
+  <!-- Agent → 上下文层：查图 -->
+  <path d="M265,94 L265,48" stroke="#1d4ed8" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+  <text x="18" y="72" fill="#1d4ed8" font-family="Noto Sans SC,sans-serif" font-size="12" text-anchor="start">① 查图：定位口径与数据源</text>
+  <!-- 底部三个源系统，外套虚线框 -->
+  <rect x="4" y="248" width="772" height="86" rx="8" fill="none" stroke="#425466" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="14" y="244" fill="#425466" font-family="Noto Sans SC,sans-serif" font-size="11" font-weight="600">企业现有 IT 系统 · 各域湖仓（数据不搬家）</text>
+  <g fill="#f0f3f7" stroke="#425466" stroke-width="1.5">
+    <rect x="14" y="262" width="244" height="58" rx="6"/><rect x="270" y="262" width="244" height="58" rx="6"/><rect x="526" y="262" width="240" height="58" rx="6"/>
+  </g>
+  <g fill="#425466" font-family="Inter,Noto Sans SC,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <text x="136" y="285">ERP / CRM</text><text x="392" y="285">各域湖仓</text><text x="646" y="285">企业知识 / 文档</text>
+  </g>
+  <g fill="#8898aa" font-family="Noto Sans SC,sans-serif" font-size="11" text-anchor="middle">
+    <text x="136" y="306">数据原地不动</text><text x="392" y="306">数据原地不动</text><text x="646" y="306">数据原地不动</text>
+  </g>
+  <!-- 上下文层 ⇢ 源：只读元数据 -->
+  <g stroke="#8898aa" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#a1g)">
+    <path d="M136,260 L136,172"/><path d="M392,260 L392,172"/><path d="M646,260 L646,172"/>
+  </g>
+  <text x="18" y="220" fill="#8898aa" font-family="Noto Sans SC,sans-serif" font-size="11.5">只读元数据</text>
+  <!-- 回路：Athena 右侧(766,291) → 右到 770 → 上到 28 → 左到 Agent 右侧(380,28)。通道在上下文层(右边界 654)之外，不碰框 -->
+  <path d="M776,291 L784,291 L784,28 L384,28" stroke="#1d4ed8" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+  <text x="700" y="60" fill="#1d4ed8" font-family="Noto Sans SC,sans-serif" font-size="12" text-anchor="middle">② 下推到源</text>
+  <text x="700" y="77" fill="#1d4ed8" font-family="Noto Sans SC,sans-serif" font-size="12" text-anchor="middle">原地计算</text>
+</svg></div>
+      <ul class="pts">
+        <li><b>数据源</b>原地连接（Glue、Redshift、Databricks、Snowflake、SharePoint…），只索引元数据，不复制数据</li>
+        <li><b>本体</b>独立定义（可导入 OWL / RDF），图在其上自动生长：表 / 列 / 文档成为节点</li>
+        <li><b>查询时</b>下推到源，身份透传，源端权限原样生效</li>
+      </ul>
+      <div class="src"><a href="https://docs.aws.amazon.com/context/latest/userguide/how-it-works-architecture-flow.html" target="_blank" rel="noopener">来源：AWS Context Developer Guide · Architecture layers and end-to-end flow ↗</a></div>
+    </div>
+
+    <div class="rt">
+      <div class="rh"><span class="n">路线二</span><b>搬数据，语义建在湖仓之上</b><span class="who">代表：Snowflake Agentic Control Plane（2026.6）</span></div>
+      <p class="pos">数据先<b>进</b>平台（湖仓），口径、权限、审计在平台内一次定义；语义层长在数据之上，Agent 与人共用同一套规则。</p>
+      <div class="fig zoomable" data-goto-src="13-detail-snowflake-databricks.html" role="button" tabindex="0" aria-label="查看 Snowflake / Databricks 架构详解"><svg viewBox="0 0 780 345" aria-label="路线二：数据先搬进平台湖仓，加工后在其上建语义层；Agent 与 BI 都从同一语义层取数">
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d4ed8"/></marker>
+    <marker id="a2g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8898aa"/></marker>
+  </defs>
+  <!-- 顶部 Agent 与 BI -->
+  <rect x="170" y="10" width="190" height="36" rx="6" fill="#1d4ed8"/>
+  <text x="265" y="33" fill="#fff" font-family="Inter,Noto Sans SC,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Agent（MCP）</text>
+  <rect x="420" y="10" width="190" height="36" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="515" y="33" fill="#1d4ed8" font-family="Inter,Noto Sans SC,sans-serif" font-size="14" font-weight="700" text-anchor="middle">传统分析/交易应用</text>
+  <!-- 平台边界：铺满宽度 -->
+  <rect x="14" y="84" width="752" height="218" rx="10" fill="none" stroke="#425466" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="26" y="104" fill="#425466" font-family="Noto Sans SC,sans-serif" font-size="12" font-weight="600" text-anchor="start">数据平台（湖仓）边界</text>
+  <!-- Agent / BI → 语义层 -->
+  <path d="M265,120 L265,48" stroke="#1d4ed8" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+  <path d="M515,120 L515,48" stroke="#1d4ed8" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+  <!-- 语义层：铺满宽度 -->
+  <rect x="32" y="122" width="716" height="56" rx="6" fill="#1d4ed8"/>
+  <text x="390" y="144" fill="#fff" font-family="Inter,Noto Sans SC,sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">语义层（建在湖仓之上）</text>
+  <text x="390" y="164" fill="rgba(255,255,255,.85)" font-family="Noto Sans SC,sans-serif" font-size="12" text-anchor="middle">Semantic View / 本体：指标、维度、业务规则</text>
+  <!-- 数据层 -->
+  <rect x="32" y="190" width="716" height="44" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="390" y="209" fill="#1d4ed8" font-family="Inter,Noto Sans SC,sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">数据层（加工后的数据）</text>
+  <text x="390" y="226" fill="#8898aa" font-family="Noto Sans SC,sans-serif" font-size="11.5" text-anchor="middle">统一存储 · 统一权限 · 统一审计</text>
+  <!-- 连接器 -->
+  <rect x="32" y="246" width="716" height="38" rx="6" fill="#f0f3f7" stroke="#425466" stroke-width="1.5"/>
+  <text x="390" y="270" fill="#425466" font-family="Noto Sans SC,sans-serif" font-size="13" font-weight="600" text-anchor="middle">连接器：数据搬入</text>
+  <!-- 语义层 → 数据层 -->
+  <path d="M390,188 L390,180" stroke="#1d4ed8" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+  <!-- 底部外部源（在平台外） -->
+  <g fill="#fff" stroke="#8898aa" stroke-width="1.5" stroke-dasharray="4 3">
+    <rect x="32" y="312" width="216" height="24" rx="4"/><rect x="282" y="312" width="216" height="24" rx="4"/><rect x="532" y="312" width="216" height="24" rx="4"/>
+  </g>
+  <g fill="#8898aa" font-family="Noto Sans SC,sans-serif" font-size="11" text-anchor="middle">
+    <text x="140" y="328">ERP / CRM</text><text x="390" y="328">各域系统</text><text x="640" y="328">外部数据</text>
+  </g>
+  <!-- 源 → 连接器 -->
+  <g stroke="#8898aa" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#a2g)">
+    <path d="M140,310 L140,288"/><path d="M390,310 L390,288"/><path d="M640,310 L640,288"/>
+  </g>
+</svg></div>
+      <ul class="pts">
+        <li><b>数据</b>经连接器进入平台数据层，再经转换工具加工</li>
+        <li><b>语义层</b>（Semantic View / Genie Ontology）建在数据层之上，统一指标、维度与业务规则</li>
+        <li><b>消费</b>：AI / BI / SQL 都从同一语义层取数，权限继承平台</li>
+      </ul>
+      <div class="src"><a href="https://docs.snowflake.com/en/user-guide/views-semantic/overview" target="_blank" rel="noopener">来源：Snowflake Docs · Semantic Views Overview ↗</a></div>
+    </div>
+  </div>
+
+  <div class="verdict"><b>对华为的含义：</b>路线二治理最扎实，但前提是数据已集中，而我们各域自建湖仓、没有企业级统一湖；路线一接入快、不要求先搬数据，但治理依赖各源能力。<span class="acc">两条路线不是二选一，华为更可能是“路线一为主、在已集中的域上叠加路线二”。</span></div>
+
+  </div>
+
+  <div class="deck-footer"><span class="mono">业界 · 两条路线一个共识</span><span class="slide-number" data-current="6" data-total="11"></span></div>
+  <aside class="notes">
+    <p>业界两条路线，一个共识。<strong>共识是：Agent 要在企业里可用，必须有一层企业上下文</strong>，AWS、Snowflake、Databricks 2026 年都做了。差别只在"数据搬不搬、语义层建在哪"。</p>
+    <p><strong>路线一，AWS Context：不搬数据，语义层独立建设，原地计算。</strong>看左边的图：数据源原地连接，只读元数据，不复制数据；本体单独定义，图在其上自动生长；Agent 查图定位后再下推到源取数，权限沿用源端。优点是接入快、不要求先集中数据。</p>
+    <p><strong>路线二，Snowflake 和 Databricks：搬数据，语义建在湖仓之上。</strong>看右边的图：数据经连接器进平台数据层，再加工；语义层建在数据之上；AI、BI、SQL 都从同一语义层取数，权限继承平台。优点是治理最扎实，前提是数据已经集中。</p>
+    <p>底部是对华为的含义：我们没有企业级统一湖，路线二周期会很长；路线一接入快但治理依赖各源。<strong>更可能是路线一为主、在已集中的域上叠加路线二</strong>。两张图都可以点开看官方原图。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+<script>
+/* 点击架构图：放大淡出后让壳翻到对应的隐藏详解页（drill-down）。 */
+(function(){
+  function reset(el){ el.classList.remove('zooming'); el.style.transform=''; el.style.opacity=''; }
+  function open(el){
+    if(el.classList.contains('zooming')) return;
+    el.classList.add('zooming');
+    var toSrc=el.getAttribute('data-goto-src');
+    /* 动画结束即复位（transitionend），返回本页时图已恢复；transitionend 可能
+     * 在壳切换时丢失，所以也用 setTimeout 兜底，并在 slide-show 时再复位一次。 */
+    var done=function(){ reset(el); };
+    el.addEventListener('transitionend', done, { once:true });
+    setTimeout(done, 520);
+    setTimeout(function(){
+      try{ parent.postMessage({type:'preview-nav', toSrc:toSrc}, '*'); }catch(e){}
+    }, 280);
+  }
+  var figs=Array.prototype.slice.call(document.querySelectorAll('.fig.zoomable'));
+  figs.forEach(function(el){
+    el.addEventListener('click', function(e){ e.stopPropagation(); open(el); });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(el); } });
+  });
+  /* 本页被壳重新显示（从详解页返回）时，确保所有图已复位 */
+  window.addEventListener('message', function(e){
+    if(e.data && e.data.type==='slide-show') figs.forEach(reset);
+  });
+})();
+</script>
+</body>
+</html>

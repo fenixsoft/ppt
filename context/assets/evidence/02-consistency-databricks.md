@@ -1,0 +1,3 @@
+- source: Microsoft Learn · Databricks Genie Ontology 文档, 2026-12-02
+- url: https://learn.microsoft.com/en-us/azure/databricks/genie/genie-ontology
+- quote: Genie Ontology is the unified context layer that gives AI agents a business-aware map of your organization... Agents built on other platforms can also use the ontology through the Genie One MCP server, with the same Unity Catalog permissions.

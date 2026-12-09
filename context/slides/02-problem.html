@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>02 · 一个问题，两种回答</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* P2（汇报版）：一个问题、两种回答。纵向三段：问题 → 四个私有知识点 → 两种回答。
+ * 文案按作者定稿不动，只重排：让单块撑满整页，并把"四个问题"从段落里提出来做视觉论点。 */
+.p2{display:flex;flex-direction:column;height:100%;justify-content:center}
+.top{display:flex;flex-direction:column}
+.qlabel{font-family:var(--font-mono);font-size:15px;letter-spacing:.14em;color:var(--text-3);margin:0 0 12px}
+.qq{font-size:64px;font-weight:800;line-height:1.25;color:var(--text-1);margin:0;letter-spacing:-.02em}
+.qq em{font-style:normal;color:var(--accent-2)}
+.qa{margin:18px 0 0;font-size:22px;line-height:1.65;color:var(--text-2);max-width:1500px}
+.qa b{color:var(--text-1)}
+
+/* 四个私有知识点：从段落里提出来的四个词，做成横向标签行 */
+.kn{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.ki{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:16px 20px;display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start}
+.ki .dot{width:10px;height:10px;border-radius:2px;background:var(--accent-2);margin-top:9px}
+.ki b{display:block;font-size:24px;color:var(--text-1);line-height:1.2}
+.ki p{margin:5px 0 0;font-size:18px;line-height:1.5;color:var(--text-2)}
+
+/* 两种回答：左右等高，中间对比轴 */
+.ans{display:grid;grid-template-columns:1fr 72px 1fr;align-items:stretch;margin-top:36px}
+.a{border-radius:14px;padding:30px 32px;display:flex;flex-direction:column;justify-content:center}
+.a .h{font-family:var(--font-mono);font-size:13.5px;font-weight:700;letter-spacing:.12em;margin-bottom:14px}
+.a .say{font-size:25px;line-height:1.75;font-weight:600}
+/* 对回答的注解：来源与权限裁剪，字号缩小、灰色，紧贴引文下方 */
+.a .cite{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--text-3)}
+.a .cite::before{content:"来源";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--surface-2);color:var(--text-2);font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;vertical-align:1px}
+.a .note{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--border);font-size:17px;line-height:1.55}
+.bad{background:var(--surface-2);border:1.5px dashed var(--border-strong)}
+.bad .h{color:var(--bad)}
+.bad .say{color:var(--text-1)}
+.bad .say em{font-style:normal;color:var(--bad)}
+.bad .note{color:var(--text-2)}
+.bad .note em{font-style:normal;color:var(--bad);font-weight:600}
+.good{background:color-mix(in srgb,var(--good) 7%,var(--surface));border:2px solid var(--good)}
+.good .h{color:var(--good)}
+.good .say{color:var(--text-1)}
+.good .say b{color:var(--good)}
+.good .note{color:var(--text-2)}
+.vs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.vs .line{flex:1;width:2px;background:var(--border-strong)}
+.vs .t{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--text-3);writing-mode:vertical-rl}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal">
+<div class="deck">
+
+<section class="slide" data-title="一个问题，两种回答">
+  <header class="slide-head">
+    <p class="kicker">从实际问题开始</p>
+    <h2 class="h2">Agent 输出质量取决于上下文的准确完备程度</h2>
+  </header>
+
+  <div class="slide-body">
+
+  <div class="p2">
+    <div class="top">
+    <div>
+      <p class="qlabel">一个现实的场景</p>
+      <p class="qq"><em>“2026 年，终端 BG 亚太区的收入是多少？”</em></p>
+    </div>
+
+    <div class="kn">
+      <div class="ki"><span class="dot"></span><div><b>收入</b><p>是订单、确认还是回款？</p></div></div>
+      <div class="ki"><span class="dot"></span><div><b>亚太区</b><p>有多少个代表处？</p></div></div>
+      <div class="ki"><span class="dot"></span><div><b>哪张表</b><p>是权威数据来源？</p></div></div>
+      <div class="ki"><span class="dot"></span><div><b>谁</b><p>有权查看？</p></div></div>
+    </div>
+
+    <p class="qa">这句话里的每个词都涉及企业的私有知识。模型答不了，因为这些答案只在企业自己手里。</p>
+    </div>
+
+    <div class="ans">
+      <div class="a bad">
+        <div class="h">没有准确数据来源的 AGENT · 只能“猜”</div>
+        <p class="say">“没有数据来源，无法回答。”<br/>“根据目前推测，约为 XXX 亿美元（仅供参考）。”</p>
+        <p class="note">看起来像答案，口径、范围、来源都可能存在幻觉，拿去决策就是风险。</p>
+      </div>
+      <div class="vs"><span class="line"></span><span class="t">VS</span><span class="line"></span></div>
+      <div class="a good">
+        <div class="h">有了企业上下文 · 可以“查”</div>
+        <p class="say">“按确认收入口径，2026 版组织亚太区 12 个代表处，1–11 月为 XXX 亿元，同比 +X.X%。”</p>
+        <p class="cite">财经系统、组织机构主数据、CRM 系统，已按您权限裁剪。</p>
+        <p class="note">口径、范围、来源、权限四项齐全，每个数字都查得到出处。</p>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <div class="deck-footer"><span class="mono">问题 · 一个问题，两种回答</span><span class="slide-number" data-current="2" data-total="11"></span></div>
+  <aside class="notes">
+    <p>先讲问题，不讲技术。这句话任何领导都可能在会上问。<strong>但今天问三个 Agent 会得到三个数</strong>，因为"收入"、"亚太区"、"哪张表"、"谁能看"这四个答案只在企业自己手里，每个 Agent 项目都在各自回答。</p>
+    <p>下面是对比：今天的 Agent 只能猜，给领导的数字不能用于决策；有了企业上下文，Agent 可以查，每个数字有口径、有范围、有来源、有权限。</p>
+    <p>这一页只讲清一件事：<strong>差的不是模型，是企业自己的答案没有一处统一的说法</strong>。下一页讲这层统一的说法是什么。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+</body>
+</html>

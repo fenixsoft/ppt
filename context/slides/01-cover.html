@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>01 · 封面</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+.cover-cols{display:flex;gap:36px;align-items:center;height:100%}
+.cover-main{flex:1;min-width:0}
+.refs{flex:none;width:600px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid var(--border);padding-left:36px}
+.refs .eyebrow{color:var(--accent-2)}
+.ref-list{margin-top:16px;counter-reset:ref}
+.ref{display:flex;gap:10px;align-items:baseline;padding:6.5px 0;border-bottom:1px dashed var(--border)}
+.ref:last-child{border-bottom:none}
+.ref::before{counter-increment:ref;content:counter(ref,decimal-leading-zero);
+  font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent-2);flex:none}
+.ref .t{display:block;font-size:15px;font-weight:600;line-height:1.35;color:var(--text-1)}
+.ref .u{display:block;font-size:12px;line-height:1.35;color:var(--text-3);word-break:break-all}
+.ask{margin-top:22px;padding:12px 18px;border:1.5px solid var(--accent-2);border-radius:10px;background:color-mix(in srgb,var(--accent-2) 5%,var(--surface));font-size:17px;line-height:1.55;color:var(--text-1)}
+.ask b{color:var(--accent-2)}
+.tpl-presenter-mode-reveal .speaker .av{background:none;object-fit:cover;object-position:center center}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal">
+<div class="deck">
+
+<section class="slide" data-title="封面">
+  <div class="cover-cols">
+    <div class="cover-main">
+      <p class="kicker anim-fade-up" data-anim="fade-up">企业数据与 AI 基础设施</p>
+      <h1 class="h1 anim-fade-up" data-anim="fade-up" style="animation-delay:.08s"><span class="accent">企业上下文</span><br>AI 时代的数据控制平面</h1>
+      <div class="speaker anim-fade-up" data-anim="fade-up" style="animation-delay:.34s">
+        <img class="av" src="../../assets/avatar.jpg" alt="周志明头像">
+        <div><b>周志明</b><span>2026 年 12 月</span></div>
+      </div>
+    </div>
+    <aside class="refs anim-fade-up" data-anim="fade-up" style="animation-delay:.36s">
+      <p class="eyebrow">汇报要点</p>
+      <div class="ref-list">
+        <div class="ref"><span><span class="t">问题</span><span class="u">Agent 各自理解企业，重复投入、口径不一、权限失控</span></span></div>
+        <div class="ref"><span><span class="t">方案</span><span class="u">企业上下文：一处定义、处处可用、受治理</span></span></div>
+        <div class="ref"><span><span class="t">业界</span><span class="u">AWS、Snowflake、Databricks、微软 2026 年均已落地</span></span></div>
+        <div class="ref"><span><span class="t">华为</span><span class="u">地基已有，缺的是把它长成 Agent 可用的形态</span></span></div>
+        <div class="ref"><span><span class="t">路线</span><span class="u">三步走，财经先行，12 个月见企业级目录</span></span></div>
+        <div class="ref"><span><span class="t">建议</span><span class="u">5 项，第一笔投入约 X 人年 / 3 个月</span></span></div>
+      </div>
+    </aside>
+  </div>
+  <div class="deck-footer"><span class="dim2">Agent 时代的数据控制平面 · 企业上下文 · 汇报版</span><span class="slide-number" data-current="1" data-total="11"></span></div>
+  <aside class="notes">
+    <p>用一分钟开场。<strong>公司现在大规模上 Agent，但同一个问题问三个 Agent 会得到三个数</strong>。这不是模型的问题，是企业自己的口径、组织、数据源、权限没有统一说法。</p>
+    <p>今天汇报的是这一层"企业上下文"：要不要建、建在哪、先做哪个域、谁来运营、投多少。技术细节另有一份，今天不展开。</p>
+    <p>右侧是汇报要点，最后一页是 5 项决策，请领导重点看。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+</body>
+</html>

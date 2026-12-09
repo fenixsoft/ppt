@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme-base="../../assets/themes/" data-themes="corporate-clean,tokyo-night,nord,catppuccin-mocha,dracula">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>10 · 结束页</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" id="theme-link" href="../../assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="../../assets/animations/animations.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+/* 结束页：左 Thank You，右参考文档（形式同技术版封面的引用列表） */
+.end-cols{display:flex;gap:40px;align-items:stretch;height:100%}
+.end-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.ty{font-size:clamp(80px,8.5vw,130px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--text-1);margin:0}
+.ty span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ty-sub{margin:22px 0 0;font-size:24px;line-height:1.55;color:var(--text-2);max-width:34ch}
+.ty-sub b{color:var(--text-1)}
+.ty-meta{margin-top:40px;display:flex;align-items:center;gap:12px}
+.ty-meta .av{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center center}
+.ty-meta b{display:block;font-size:18px;color:var(--text-1)}
+.ty-meta span{display:block;font-size:15px;color:var(--text-3)}
+.refs{flex:none;width:600px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+  border-left:1px solid var(--border);padding-left:36px}
+.refs .eyebrow{color:var(--accent-2)}
+.ref-list{margin-top:14px;counter-reset:ref}
+.ref{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--border)}
+.ref:last-child{border-bottom:none}
+.ref::before{counter-increment:ref;content:counter(ref,decimal-leading-zero);
+  font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--accent-2);flex:none}
+.ref .t{display:block;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--text-1)}
+.ref .u{display:block;font-size:11.5px;line-height:1.35;color:var(--text-3);word-break:break-all}
+</style>
+</head>
+<body class="tpl-presenter-mode-reveal">
+<div class="deck">
+
+<section class="slide" data-title="结束页">
+  <div class="end-cols">
+    <div class="end-main">
+      <h1 class="ty anim-fade-up" data-anim="fade-up"><span>Thank You</span></h1>
+      <div class="ty-meta anim-fade-up" data-anim="fade-up" style="animation-delay:.18s">
+        <img class="av" src="../../assets/avatar.jpg" alt="周志明头像">
+        <div><b>周志明</b><span>2026 年 12 月</span></div>
+      </div>
+    </div>
+    <aside class="refs anim-fade-up" data-anim="fade-up" style="animation-delay:.22s">
+      <p class="eyebrow">参考文档</p>
+      <div class="ref-list">
+        <div class="ref"><span><span class="t">AWS Context is now generally available（2026-12-01）</span><span class="u">aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/</span></span></div>
+        <div class="ref"><span><span class="t">AWS Context Developer Guide · Architecture layers and end-to-end flow</span><span class="u">docs.aws.amazon.com/context/latest/userguide/how-it-works-architecture-flow.html</span></span></div>
+        <div class="ref"><span><span class="t">AWS News Blog · AWS helps agents do more with your data（2026-12-02）</span><span class="u">aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/</span></span></div>
+        <div class="ref"><span><span class="t">Powering the Agentic Enterprise · Snowflake × Accenture（2026-06）</span><span class="u">snowflake.com/en/blog/agentic-enterprise-snowflake-accenture/</span></span></div>
+        <div class="ref"><span><span class="t">Snowflake Docs · Semantic Views Overview</span><span class="u">docs.snowflake.com/en/user-guide/views-semantic/overview</span></span></div>
+        <div class="ref"><span><span class="t">Snowflake Docs · Snowflake-managed MCP server / Snowflake Intelligence</span><span class="u">docs.snowflake.com/en/user-guide/snowflake-cortex/</span></span></div>
+        <div class="ref"><span><span class="t">Databricks Launches Genie One（2026-06-15）</span><span class="u">databricks.com/company/newsroom/press-releases/databricks-launches-genie-one-all-new-agentic-coworker-every-team</span></span></div>
+        <div class="ref"><span><span class="t">Genie Ontology · Genie One MCP（Microsoft Learn，2026-12-02）</span><span class="u">learn.microsoft.com/azure/databricks/genie/genie-ontology/</span></span></div>
+        <div class="ref"><span><span class="t">Microsoft IQ · Enterprise Context Management Platform（2026-11）</span><span class="u">microsoft.com/en-us/ai/microsoft-iq</span></span></div>
+        <div class="ref"><span><span class="t">Snowflake Summit 2026 主题演讲纪要（InfoQ 整理）· 埃森哲客户案例</span><span class="u">t.cj.sina.com.cn/articles/view/1746173800/68147f6801901idaw</span></span></div>
+      </div>
+    </aside>
+  </div>
+  <div class="deck-footer"><span class="dim2">Agent 时代的数据控制平面 · 企业上下文</span><span class="slide-number" data-current="11" data-total="11"></span></div>
+  <aside class="notes">
+    <p>收尾。<strong>一句话回扣主题</strong>：企业上下文是 Agent 时代数据控制平面的核心，华为的家底已经有了，缺的是把它长成 Agent 可用的形态。</p>
+    <p>右侧是本片全部事实来源，AWS、Snowflake、Databricks、微软的官方文档和新闻稿，加上埃森哲案例的峰会纪要。答疑时可以按编号追溯。</p>
+    <p>留时间回应第 9 页的五项决策，特别是"先做哪个域"和"先批阶段一"两条。</p>
+  </aside>
+</section>
+
+</div>
+
+<script src="../../assets/runtime.js"></script>
+</body>
+</html>

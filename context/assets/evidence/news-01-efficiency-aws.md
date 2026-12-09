@@ -1,0 +1,3 @@
+- source: AWS News Blog, 2026-12-02
+- url: https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/
+- quote: AWS helps agents do more with your data
