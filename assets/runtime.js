@@ -132,18 +132,289 @@
      * A shell has no .slide of its own; every page under slides/ is a
      * standalone one-slide deck driven through the preview protocol. Decks
      * without the manifest take the legacy single-file path unchanged. */
+      /* Manifest line: "src | title [#hidden]". A #hidden page is reachable
+       * by go()/deep-link (a "drill-down" target, e.g. a detail slide opened
+       * by clicking a diagram) but is skipped by keyboard/wheel stepping and
+       * omitted from the overview grid, so the main narrative stays linear. */
+      const HIDDEN_TAG = /\s#hidden\s*$/;
     const entries = (deck.getAttribute('data-slides') || '').split('\n')
-      .map(line => line.trim()).filter(Boolean)
-      .map(line => {
-        const bar = line.indexOf('|');
-        return bar < 0 ? { src: line, title: '' }
-                       : { src: line.slice(0, bar).trim(), title: line.slice(bar + 1).trim() };
-      });
-    const isDeckShell = entries.length > 0;
+        .map(line => line.trim()).filter(Boolean)
+        .map(line => {
+          const hidden = HIDDEN_TAG.test(line);
+          if (hidden) line = line.replace(HIDDEN_TAG, '');
+          const bar = line.indexOf('|');
+          const en = bar < 0 ? { src: line, title: '' }
+                             : { src: line.slice(0, bar).trim(), title: line.slice(bar + 1).trim() };
+          en.hidden = hidden;
+          return en;
+        });
+      const isDeckShell = entries.length > 0;
 
     if (!slides.length && !isDeckShell) return;
 
     initCanvasFit(deck);
+
+    /* ===== Magnifier (Z): PowerPoint-style zoom =====
+     * Z enters a "select" state: the slide dims and a 50%×50% loupe follows
+     * the cursor; click to confirm and the canvas scales ×2 around that spot.
+     * In "zoomed" state the picture can be dragged; Esc / click exits.
+     * It composes with the fit scale (–-deck-scale) instead of replacing it,
+     * so the letterbox centring and the fit-on-resize logic stay intact. */
+    const Mag = (function () {
+      if (document.body.getAttribute('data-fit') === 'fluid') return null;
+      const root = document.documentElement;
+      let state = 'idle';                 /* idle | select | zoomed */
+      let sel = { x: 0.5, y: 0.5 };       /* loupe centre, in slide fractions */
+      let pan = { x: 0, y: 0 };           /* zoomed pan, in viewport px */
+      let base = null;                    /* fit scale + margins when zoomed */
+      let mask = null, loupe = null, tip = null;
+
+      function fitScale() {
+        const w = deck.getBoundingClientRect().width || 1;
+        const h = deck.getBoundingClientRect().height || 1;
+        /* current on-screen scale = rendered width / layout width */
+        const lw = parseFloat(getComputedStyle(deck).getPropertyValue('--deck-w')) || 1920;
+        return { s: w / lw, lw, lh: lw * (parseFloat(getComputedStyle(deck).getPropertyValue('--deck-h')) || 1080) / 1920 };
+      }
+      function ensure() {
+        if (mask) return;
+        mask = document.createElement('div'); mask.className = 'mag-mask';
+        loupe = document.createElement('div'); loupe.className = 'mag-loupe';
+        tip = document.createElement('div'); tip.className = 'mag-tip';
+        tip.textContent = '拖动选择区域 · 点击放大 2× · Esc 取消';
+        document.body.appendChild(mask); mask.appendChild(loupe); mask.appendChild(tip);
+      }
+      function placeLoupe(cx, cy) {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const lw = vw * 0.5, lh = vh * 0.5;
+        loupe.style.left = (cx - lw / 2) + 'px'; loupe.style.top = (cy - lh / 2) + 'px';
+        loupe.style.width = lw + 'px'; loupe.style.height = lh + 'px';
+        sel.x = Math.min(1, Math.max(0, cx / vw)); sel.y = Math.min(1, Math.max(0, cy / vh));
+      }
+      function apply() {
+        if (state !== 'zoomed') { deck.style.setProperty('--deck-scale', String(base.s)); deck.style.marginLeft = base.mx + 'px'; deck.style.marginTop = base.my + 'px'; deck.style.transformOrigin = 'top left'; return; }
+        const s2 = base.s * 2;
+        deck.style.setProperty('--deck-scale', String(s2));
+        /* Centre the selected point, then apply the user's drag pan. */
+        const cx = base.mx + sel.x * base.s * base.lw, cy = base.my + sel.y * base.s * base.lh;
+        let mx = window.innerWidth / 2 - (cx - base.mx) * 2 + pan.x;
+        let my = window.innerHeight / 2 - (cy - base.my) * 2 + pan.y;
+        /* Clamp so the ×2 canvas always covers the viewport (no letterbox). */
+        const W = base.lw * s2, H = base.lh * s2;
+        mx = Math.min(0, Math.max(window.innerWidth - W, mx));
+        my = Math.min(0, Math.max(window.innerHeight - H, my));
+        deck.style.marginLeft = mx + 'px'; deck.style.marginTop = my + 'px';
+      }
+      function lock(on) {
+        /* Pages must not eat the pointer while selecting / dragging, and the
+         * deck must not page underneath the loupe. */
+        root.setAttribute('data-mag-lock', on ? '1' : '0');
+        document.querySelectorAll('iframe.deck-frame').forEach(f => { f.style.pointerEvents = on ? 'none' : ''; });
+      }
+      function enter() {
+        if (state === 'zoomed') { exit(); return; }
+        if (typeof Ptr !== 'undefined' && Ptr.mode !== 'off') Ptr.set('off');   /* mutually exclusive */
+        ensure(); state = 'select'; mask.classList.add('on'); root.setAttribute('data-mag', 'select'); lock(true);
+        placeLoupe(window.innerWidth / 2, window.innerHeight / 2);
+      }
+      function confirm() {
+        if (state !== 'select') return;
+        const f = fitScale();
+        base = { s: f.s, lw: f.lw, lh: f.lh,
+                 mx: parseFloat(deck.style.marginLeft) || 0, my: parseFloat(deck.style.marginTop) || 0 };
+        pan = { x: 0, y: 0 }; state = 'zoomed';
+        mask.classList.remove('on'); root.setAttribute('data-mag', 'zoomed'); lock(true);
+        tip.textContent = '拖动查看 · Esc 或点击退出';
+        document.body.appendChild(tip); tip.classList.add('on');
+        apply();
+      }
+      function exit() {
+        if (state === 'idle') return;
+        state = 'idle'; pan = { x: 0, y: 0 };
+        mask.classList.remove('on'); tip.classList.remove('on');
+        root.removeAttribute('data-mag'); lock(false);
+        if (base) apply();
+        /* Let the fit-on-resize logic take over again, then restore each
+         * frame's pointer state exactly as go() would (interactive pages
+         * get clicks back, hidden ones stay inert). */
+        window.dispatchEvent(new Event('resize'));
+        if (typeof afterExit === 'function') afterExit();
+      }
+      /* --- events --- */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'z' || e.key === 'Z') { if (!e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); enter(); } }
+        else if (e.key === 'Escape' && state !== 'idle') { e.preventDefault(); exit(); }
+      }, true);
+      document.addEventListener('mousemove', function (e) { if (state === 'select') placeLoupe(e.clientX, e.clientY); });
+      let drag = null;
+      document.addEventListener('mousedown', function (e) {
+        if (state === 'select') { confirm(); e.preventDefault(); return; }
+        if (state === 'zoomed' && e.button === 0) { drag = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, moved: false }; e.preventDefault(); }
+      }, true);
+      document.addEventListener('mousemove', function (e) {
+        if (!drag) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+        pan = { x: drag.px + dx, y: drag.py + dy }; apply();
+      });
+      document.addEventListener('mouseup', function (e) {
+        if (!drag) return;
+        const wasClick = !drag.moved; drag = null;
+        if (wasClick && state === 'zoomed') exit();   /* click without drag = exit */
+      });
+      return { enter: enter, exit: exit };
+    })();
+
+    /* ===== Pointer tools (right-click menu · L laser / H highlighter / C clear)
+     * A full-screen canvas above the deck. Laser = a glowing dot with a fading
+     * trail that leaves nothing behind. Highlighter = hold and drag to paint a
+     * translucent stroke that stays until cleared or the slide changes. */
+    const Ptr = (function () {
+      let mode = 'off';                      /* off | laser | pen */
+      let cv = null, ctx = null, menu = null;
+      let trail = [], drawing = false, last = null, raf = 0;
+      let lockPrev = null;
+
+      function ensure() {
+        if (cv) return;
+        cv = document.createElement('canvas'); cv.className = 'ptr-canvas';
+        document.body.appendChild(cv); ctx = cv.getContext('2d');
+        const st = document.createElement('style'); st.id = 'ptr-style';
+        st.textContent =
+          '.ptr-canvas{position:fixed;inset:0;z-index:55;pointer-events:none;display:none}' +
+          '.ptr-canvas.on{display:block}' +
+          '.ptr-canvas.laser{cursor:none}' +
+          '.ptr-canvas.pen{cursor:crosshair;pointer-events:auto}' +
+          '.ptr-menu{position:fixed;z-index:70;min-width:200px;padding:6px 0;border-radius:10px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08);border:1px solid rgba(10,37,64,.12);font:500 14px/1.4 Inter,"Noto Sans SC",sans-serif;color:#0a2540;display:none}' +
+          '.ptr-menu.on{display:block}' +
+          '.ptr-menu .h{padding:6px 14px 4px;font:700 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.1em;color:#8898aa;text-transform:uppercase}' +
+          '.ptr-menu .it{display:flex;align-items:center;gap:10px;padding:7px 14px;cursor:pointer;white-space:nowrap}' +
+          '.ptr-menu .it:hover{background:#f0f3f7}' +
+          '.ptr-menu .it.on{color:#1d4ed8;font-weight:600}' +
+          '.ptr-menu .it .k{margin-left:auto;font:600 11px/1 "JetBrains Mono",monospace;color:#8898aa;padding-left:18px}' +
+          '.ptr-menu .sw{width:12px;height:12px;border-radius:50%;flex:none}' +
+          '.ptr-menu hr{border:0;border-top:1px solid rgba(10,37,64,.08);margin:6px 0}';
+        document.head.appendChild(st);
+        menu = document.createElement('div'); menu.className = 'ptr-menu';
+        menu.innerHTML =
+          '<div class="h">指针</div>' +
+          '<div class="it" data-m="off"><span class="sw" style="background:#8898aa"></span>关闭<span class="k">Esc</span></div>' +
+          '<div class="it" data-m="laser"><span class="sw" style="background:#e0445a"></span>激光笔<span class="k">L</span></div>' +
+          '<div class="it" data-m="pen"><span class="sw" style="background:#f5c518"></span>荧光笔<span class="k">H</span></div>' +
+          '<hr><div class="it" data-m="clear"><span class="sw" style="background:#fff;border:1px solid #cbd5e1"></span>清除笔迹<span class="k">C</span></div>' +
+          '<div class="it" data-m="mag"><span class="sw" style="background:#1d4ed8"></span>放大（Z）<span class="k">Z</span></div>';
+        document.body.appendChild(menu);
+        menu.addEventListener('click', function (e) {
+          const it = e.target.closest('.it'); if (!it) return;
+          const m = it.getAttribute('data-m');
+          if (m === 'clear') { clear(); return; }
+          if (m === 'mag') { set('off'); Mag && Mag.enter(); return; }
+          set(m === 'off' ? 'off' : (mode === m ? 'off' : m));
+        });
+        resize(); window.addEventListener('resize', resize);
+        cv.addEventListener('mousedown', onDown); cv.addEventListener('mousemove', onMove);
+        cv.addEventListener('mouseup', onUp); cv.addEventListener('mouseleave', onUp);
+      }
+      function resize() {
+        const d = window.devicePixelRatio || 1;
+        cv.width = window.innerWidth * d; cv.height = window.innerHeight * d;
+        cv.style.width = window.innerWidth + 'px'; cv.style.height = window.innerHeight + 'px';
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+      }
+      function sync() {
+        cv.className = 'ptr-canvas ' + (mode === 'off' ? '' : 'on ' + mode);
+        document.documentElement.setAttribute('data-ptr', mode);
+        /* Pen must receive the pointer itself; laser only tracks the global
+         * cursor. In both modes pages must not eat events under the tool. */
+        const lock = mode !== 'off';
+        if (lock !== lockPrev) {
+          lockPrev = lock;
+          if (lock) { lockPrev = lock; }
+        }
+        document.querySelectorAll('iframe.deck-frame').forEach(f => { f.style.pointerEvents = lock ? 'none' : ''; });
+        if (!lock && typeof afterPtrUnlock === 'function') afterPtrUnlock();
+        menu.classList.toggle('on', false);
+        menu.querySelectorAll('.it').forEach(it => it.classList.toggle('on', it.getAttribute('data-m') === mode));
+        if (mode !== 'laser') { trail = []; ctx.clearRect(0, 0, cv.width, cv.height); redraw(); }
+      }
+      function onDown(e) {
+        if (mode !== 'pen') return;
+        drawing = true; last = { x: e.clientX, y: e.clientY };
+        trail.push({ pts: [last], kind: 'pen' });
+        e.preventDefault();
+      }
+      function onMove(e) {
+        if (mode === 'laser') { trail.push({ x: e.clientX, y: e.clientY, t: performance.now() }); loop(); }
+        else if (mode === 'pen' && drawing) {
+          trail[trail.length - 1].pts.push({ x: e.clientX, y: e.clientY });
+          redraw();
+        }
+      }
+      function onUp() { drawing = false; last = null; }
+      function redraw() {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        for (const s of trail) {
+          if (s.kind !== 'pen') continue;
+          ctx.strokeStyle = 'rgba(245,197,24,.55)'; ctx.lineWidth = 14;
+          ctx.beginPath(); s.pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
+        }
+      }
+      function loop() {
+        cancelAnimationFrame(raf);
+        const now = performance.now();
+        trail = trail.filter(p => now - p.t < 450);
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (trail.length > 1) {
+          for (let i = 1; i < trail.length; i++) {
+            const a = trail[i], b = trail[i - 1], k = 1 - (now - a.t) / 450;
+            ctx.strokeStyle = 'rgba(224,68,90,' + (0.55 * k).toFixed(3) + ')'; ctx.lineWidth = 10 * k + 2;
+            ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(a.x, a.y); ctx.stroke();
+          }
+        }
+        const h = trail[trail.length - 1];
+        if (h) {
+          const g = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, 18);
+          g.addColorStop(0, 'rgba(255,80,100,.95)'); g.addColorStop(.4, 'rgba(224,68,90,.5)'); g.addColorStop(1, 'rgba(224,68,90,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(h.x, h.y, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#e0445a'; ctx.beginPath(); ctx.arc(h.x, h.y, 5, 0, Math.PI * 2); ctx.fill();
+        }
+        if (trail.length) raf = requestAnimationFrame(loop);
+      }
+      function clear() { trail = []; ctx && ctx.clearRect(0, 0, cv.width, cv.height); }
+      function set(m) {
+        ensure();
+        if (m === 'mag') { set('off'); Mag && Mag.enter(); return; }
+        if (m !== 'off' && typeof Mag !== 'undefined') Mag.exit();   /* mutually exclusive */
+        mode = m; sync();
+        if (mode === 'pen') { cv.style.pointerEvents = 'auto'; }
+        if (mode === 'laser') document.addEventListener('mousemove', onMove); else document.removeEventListener('mousemove', onMove);
+        if (mode === 'off') clear();
+      }
+      /* Right-click menu */
+      document.addEventListener('contextmenu', function (e) {
+        ensure();
+        e.preventDefault();
+        menu.classList.add('on');
+        const x = Math.min(e.clientX, window.innerWidth - menu.offsetWidth - 8);
+        const y = Math.min(e.clientY, window.innerHeight - menu.offsetHeight - 8);
+        menu.style.left = x + 'px'; menu.style.top = y + 'px';
+      });
+      document.addEventListener('mousedown', function (e) { if (menu && !menu.contains(e.target)) menu.classList.remove('on'); }, true);
+      /* Keys: L laser, H highlighter, C clear, Esc off. Ignore when typing. */
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || ''; if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+        const k = e.key.toLowerCase();
+        if (k === 'l') { e.preventDefault(); set(mode === 'laser' ? 'off' : 'laser'); }
+        else if (k === 'h') { e.preventDefault(); set(mode === 'pen' ? 'off' : 'pen'); }
+        else if (k === 'c' && mode !== 'off') { e.preventDefault(); clear(); }
+        else if (e.key === 'Escape' && mode !== 'off') { e.preventDefault(); set('off'); }
+      }, true);
+      return { set: set, clear: clear, get mode() { return mode; }, hookUnlock: function (f) { afterPtrUnlock = f; } };
+    })();
+    var afterPtrUnlock = null;
 
     /* ===== custom logo (issue #11) =====
      * Deliberately initialised BEFORE the preview-mode branch below: the
@@ -298,6 +569,12 @@
           loaded[j] = true;
           frames[j].src = pageUrl(j);
         }
+        /* Hidden drill-down pages are always preloaded: they sit far from the
+         * opener in the manifest, so the lazy window never reaches them, and a
+         * click-to-open would otherwise stall on a cold fetch. They are few. */
+        for (let j = 0; j < total; j++) {
+          if (entries[j].hidden && !loaded[j]) { loaded[j] = true; frames[j].src = pageUrl(j); }
+        }
       }
 
       /* Per-page metadata reported by the pages themselves via the extended
@@ -305,8 +582,18 @@
       const meta = entries.map(() => ({ ready: false, title: '', notes: '', noLogo: false, interactive: false }));
       let shownIdx = -1;
       let idx = 0;
+      let openerIdx = -1;   /* last visible page shown before a #hidden drill-down */
 
-      function pushMeta(i) { postTo(i, { type: 'preview-meta', current: i + 1, total: total }); }
+      /* Visible numbering: hidden pages are not counted and not numbered, so
+       * the narrative reads 1..N without gaps. A hidden page gets current=0,
+       * which the page footer renders as a "click to return" hint instead. */
+      const visibleCount = entries.filter(e => !e.hidden).length;
+      function visibleIndex(i) {
+        if (entries[i].hidden) return 0;
+        let k = 0; for (let j = 0; j < i; j++) if (!entries[j].hidden) k++;
+        return k + 1;
+      }
+      function pushMeta(i) { postTo(i, { type: 'preview-meta', current: visibleIndex(i), total: visibleCount }); }
 
       window.addEventListener('message', function (e) {
         if (!e.data) return;
@@ -336,8 +623,20 @@
          * may ask. preview-nav {delta} moves the deck; preview-key {key}
          * replays one key through the shell handler above. */
         if (idx < 0 || e.source !== frames[idx].contentWindow) return;
-        if (e.data.type === 'preview-nav' && typeof e.data.delta === 'number') {
-          go(idx + e.data.delta);
+        if (e.data.type === 'preview-nav' && typeof e.data.toSrc === 'string') {
+          /* Target by manifest file name (stable across inserts/reorders):
+           * "10-detail-aws.html" or "slides/10-detail-aws.html". */
+          const want = e.data.toSrc.replace(/^.*\//, '');
+          const k = entries.findIndex(en => en.src.replace(/^.*\//, '') === want);
+          if (k >= 0) go(k);
+        } else if (e.data.type === 'preview-nav' && e.data.back) {
+          /* Return to the page that opened the current drill-down. */
+          if (openerIdx >= 0) go(openerIdx);
+        } else if (e.data.type === 'preview-nav' && typeof e.data.to === 'number') {
+          /* Absolute target (legacy): index in the manifest. */
+          go(e.data.to);
+        } else if (e.data.type === 'preview-nav' && typeof e.data.delta === 'number') {
+          go(step(idx, e.data.delta));
         } else if (e.data.type === 'preview-key' && typeof e.data.key === 'string') {
           handleKey({ key: e.data.key, metaKey: false, ctrlKey: false, altKey: false, preventDefault: function () {} });
         } else if (e.data.type === 'preview-wheel' && typeof e.data.deltaY === 'number' && wheelFeed) {
@@ -363,12 +662,27 @@
         document.body.appendChild(notes);
       }
 
-      /* ===== overview grid (O key) — built lazily, thumbs are mini iframes ===== */
+      /* ===== magnifier (Z) styles ===== */
+  (function () {
+    if (document.getElementById('mag-style')) return;
+    const st = document.createElement('style'); st.id = 'mag-style';
+    st.textContent =
+      '.mag-mask{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;cursor:crosshair}' +
+      '.mag-mask.on{display:block}' +
+      '.mag-loupe{position:absolute;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 9999px rgba(8,10,20,.55),0 12px 40px rgba(0,0,0,.35);box-sizing:border-box}' +
+      '.mag-tip{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:61;padding:8px 16px;border-radius:999px;background:rgba(20,22,30,.85);color:#fff;font:600 14px/1.4 Inter,"Noto Sans SC",sans-serif;display:none;pointer-events:none}' +
+      '.mag-tip.on{display:block}' +
+      'html[data-mag="zoomed"] .deck-frame{cursor:grab}html[data-mag="zoomed"] .deck-frame:active{cursor:grabbing}';
+    document.head.appendChild(st);
+  })();
+
+  /* ===== overview grid (O key) — built lazily, thumbs are mini iframes ===== */
       let overview = null;
       function buildOverview() {
         overview = document.createElement('div');
         overview.className = 'overview';
         entries.forEach((en, i) => {
+          if (en.hidden) return;
           const t = document.createElement('div');
           t.className = 'thumb';
           t.style.padding = '0 0 56.25% 0';
@@ -433,7 +747,28 @@
       }
 
       /* ===== navigation ===== */
+      /* Next/previous non-hidden page from `from`. Hidden pages are drill-down
+       * targets, not stops on the narrative path; go(n) itself still reaches them. */
+      function step(from, dir) {
+        let n = from;
+        do { n += dir; } while (n >= 0 && n < total && entries[n].hidden);
+        /* Past the last visible page (or before the first): stay put. Without
+         * this, go() would clamp onto a trailing hidden page. */
+        return (n < 0 || n >= total) ? from : n;
+      }
+      /* Hook the magnifier calls after it exits, so each frame's pointer
+       * state is restored exactly as go() does (Mag is defined earlier and
+       * cannot see meta/idx). */
+      var afterExit = function () { go(idx, true); };
+      /* When a pointer tool is switched off, restore each frame's pointer
+       * state exactly as go() does (Ptr is defined earlier, no meta/idx). */
+      if (typeof Ptr !== 'undefined' && Ptr.hookUnlock) Ptr.hookUnlock(function () {
+        document.querySelectorAll('iframe.deck-frame').forEach((f, i) => {
+          f.style.pointerEvents = (i === idx && meta[i] && meta[i].interactive) ? 'auto' : '';
+        });
+      });
       function go(n, fromRemote) {
+        if (document.documentElement.getAttribute('data-mag-lock') === '1') return;   /* magnifier active */
         n = Math.max(0, Math.min(total - 1, n));
         ensureLoaded(n);
         frames.forEach((f, i) => {
@@ -447,9 +782,12 @@
         });
         if (shownIdx >= 0 && shownIdx !== n) postTo(shownIdx, { type: 'slide-hide' });
         shownIdx = n; idx = n;
+        /* A visible page becomes the "opener" for the next hidden drill-down. */
+        if (!entries[n].hidden) openerIdx = n;
         /* Re-trigger the page's entry animations and renumber its footer —
            the same housekeeping go() does for legacy in-document slides. */
         postTo(n, { type: 'slide-show' });
+        if (typeof Ptr !== 'undefined' && Ptr.mode !== 'off') Ptr.set('off');   /* ink does not carry across slides */
         pushMeta(n);
         if (logoEl) logoEl.style.display = (meta[n].ready && meta[n].noLogo) ? 'none' : '';
         barFill.style.width = ((n + 1) / total * 100) + '%';
@@ -575,8 +913,8 @@
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         if (e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
         switch (e.key) {
-          case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': go(idx + 1); e.preventDefault(); break;
-          case 'ArrowLeft': case 'PageUp': case 'Backspace': go(idx - 1); e.preventDefault(); break;
+          case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': go(step(idx, 1)); e.preventDefault(); break;
+          case 'ArrowLeft': case 'PageUp': case 'Backspace': go(step(idx, -1)); e.preventDefault(); break;
           case 'Home': go(0); break;
           case 'End': go(total - 1); break;
           case 'f': case 'F': fullscreen(); break;
@@ -617,7 +955,7 @@
           var dx = t.clientX - x0, dy = t.clientY - y0;
           if (Math.abs(dx) < SWIPE_MIN_PX) return;
           if (Math.abs(dx) < Math.abs(dy) * SWIPE_RATIO) return;
-          go(dx < 0 ? idx + 1 : idx - 1);
+          go(step(idx, dx < 0 ? 1 : -1));
         }, { passive: true });
         document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
       })();
@@ -640,7 +978,7 @@
           lastFlip = now;
           var dir = acc > 0 ? 1 : -1;
           acc = 0;
-          go(idx + dir);
+          go(step(idx, dir));
         };
         function interactive(target) {
           if (!target || !target.closest) return false;
@@ -792,6 +1130,25 @@
        * this document (cross-origin under file://), so notes/title/logo
        * opt-outs ride along. Legacy listeners only check .type and ignore
        * the rest. */
+      /* Interactive pages own the pointer, so the shell's wheel listener never
+       * fires while the cursor is over them. Relay the wheel back to the shell
+       * (preview-wheel) so paging feels identical on every page. Elements that
+       * legitimately scroll in-page (code blocks, textareas, [data-no-wheel])
+       * keep their wheel. */
+      if (document.body.hasAttribute('data-interactive')) {
+        var LINE = 40;
+        var wheelInteractive = function (t) {
+          return !!(t && t.closest && t.closest('pre, textarea, select, [data-no-wheel], [contenteditable="true"]'));
+        };
+        var wheelLock = 0;
+        document.addEventListener('wheel', function (e) {
+          if (e.defaultPrevented || wheelInteractive(e.target)) return;
+          var now = Date.now();
+          if (now < wheelLock) return;
+          wheelLock = now + 120;           /* one relay per 120ms, the shell accumulates */
+          try { parent.postMessage({ type: 'preview-wheel', deltaY: e.deltaY, deltaMode: e.deltaMode }, '*'); } catch (err) {}
+        }, { passive: true });
+      }
       const readySlide = slides[previewOnlyIdx];
       const readyNote = readySlide.querySelector(NOTE_SEL);
       try {

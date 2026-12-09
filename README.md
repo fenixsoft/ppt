@@ -62,6 +62,36 @@ cd ~/ppt
 
 依赖本机 Chrome/Chromium（自动探测，或用 `CHROME_BIN=...` 指定）。
 
+## 默认头像
+
+`assets/avatar.jpg` 是作者署名的默认头像（336×336 半身照，周志明）。封面与结束页的署名处直接引用，**不要复制到 deck 内**：
+
+- 壳 `index.html`：`assets/avatar.jpg`；页面 `slides/NN.html`：`../../assets/avatar.jpg`
+- 显示为 42px 圆形：`width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center center`
+- 换头像时直接覆盖这个文件（保持正方形、相近构图、≥336px），所有 deck 同步生效
+
+## 隐藏详解页（`#hidden`）
+
+清单行尾加 `#hidden` 的页面：可被 `go()` / 深链直达，但**翻页会跳过、总览不显示、页码不计数**。用于"点击架构图看详解"这类不打断主线的页面。
+
+- 打开方：`<body data-interactive>` + `parent.postMessage({type:'preview-nav', to:<清单索引>}, '*')`
+- 返回：详解页监听 `click` / `Esc`，缩小动画后 `postMessage` 回打开方索引
+- 详见 fenix-ppt skill 的 "Hidden drill-down pages"
+
+## 通过 HTTP 预览（交付用）
+
+deck 通过常驻 fenix dashboard **直伺服源目录**（方式与 fenix-prototype 一致，不独立起服、不做副本）：
+
+```bash
+./scripts/deck-serve.sh context            # 校验并输出访问地址（JSON）
+./scripts/deck-serve.sh . --list           # 列出工作区内所有可伺服的 deck
+```
+
+- 对外交付地址按 `~/.agents/AGENTS.md` 的「PPT 访问地址」规则替换主机：端口：`http://home.icyfenix.cn:8787/files/ppt/<deck>/`（纯 HTTP，禁用 https）；
+- **改完源文件刷新即见**，地址固定，不需要再跑脚本（路由 no-store，直读源目录）；
+- 路由只放行 html/css/js/字体/图片等白名单后缀，源码与配置恒 404；工作区已注册，**不要在 ppt/ 下放敏感文件**；
+- 退出码即诊断：`3` dashboard 不存活，`4` 工作区未注册，`5` dashboard 版本过旧（无 `/files/` 路由）。详见 fenix-ppt skill 的「交付预览地址」。
+
 ## 导出 PDF
 
 ```bash
