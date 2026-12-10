@@ -70,16 +70,16 @@
 <section class="slide" data-title="企业上下文是什么">
   <header class="slide-head">
     <p class="kicker">企业上下文的定义与价值主张</p>
-    <h2 class="h2">让所有 Agent 基于同一套事实说话</h2>
+    <h2 class="h2">企业上下文：让所有 Agent 基于同一套业务事实说话</h2>
   </header>
 
   <div class="slide-body">
 
-  <div class="def def-click" id="defBar" role="button" tabindex="0" aria-haspopup="dialog"><b>企业上下文的定义是对企业业务事实的统一表述</b>。语义如何确定、维度怎么过滤、数据以哪里为准、权限如何确定。它不是任何一个 Agent 应该单独去解决的问题，由公司统一建设、统一治理，所有 Agent 共用。<span class="def-hint">查看业界定义 ↗</span></div>
+  <div class="def def-click" id="defBar" role="button" tabindex="0" aria-haspopup="dialog"><b>企业上下文是对企业业务事实的统一表述</b>。语义如何确定、维度怎么过滤、数据以哪里为准、权限如何确定。它不是任何一个 Agent 应该单独去解决的问题，由公司统一建设、统一治理，所有 Agent 共用。<span class="def-hint">查看业界定义 ↗</span></div>
 
   <div class="p">
     <div class="ana">
-      <div class="h">从“自家水井”到“公共水厂”</div>
+      <div class="h">从“自家水井”到“公共水厂”：企业上下文面临的问题与分析应用是同源的，只是 AI 阶段该问题更加突出</div>
       <div class="row">
         <div class="cell before"><div class="t">每个 Agent 自己构建上下文 · 自家水井</div><p>每个 Agent 项目自己找水源（接数据源）、自己净化（写口径说明）、自己管阀门（做权限）。水质不一，管网不互通，出了事找不到责任方。</p>
 <svg class="fig" viewBox="0 0 560 172" preserveAspectRatio="xMidYMid meet" aria-label="各家自打水井：三个 Agent 在上方各接一根虚线管子，到下方各自的水源，彼此不互通">
@@ -148,7 +148,8 @@
     </div>
 </div>
 
-  <p class="foot"><b>Enterprise Context 与 Agent Context 的关系：</b>是两个独立的概念，也不是简单的包含关系（类比于华为的企业架构与单个IT产品的架构）。Agent 在运行时按问题从企业上下文里取用一小片，装进自己的工作记忆。企业上下文对企业数据的统一访问与治理，负责“对不对、全不全”；Agent 自己负责“哪些信息是适用的”，自己维护其中的长短期记忆、状态等私有信息。
+  <p class="foot">
+    <b>Enterprise Context 与 Agent Context 的关系：</b>是两个独立的概念，不是简单的包含关系。Agent 在运行时按问题从企业上下文里取用一小片，装进自己的工作记忆。企业上下文对企业数据的统一访问与治理，负责“对不对、全不全”；Agent 自己负责“哪些信息是适用的”，自己维护其中的长短期记忆、状态等私有信息。
   </p>
 
   </div>
@@ -158,11 +159,11 @@
       <button class="dp-close" aria-label="关闭">×</button>
       <p class="dp-kicker">业界定义 · 五家都在说同一件事</p>
       <ul class="dp-list">
-        <li><div class="who">AWS<small>What's New · 2026-12</small></div><p>AWS Context “gives your agents a <em>shared understanding of how your business works</em>”; it builds a context graph that maps what your terms mean, how your numbers are calculated, and which rules apply.</p></li>
-        <li><div class="who">Microsoft<small>Microsoft IQ · 2026-11</small></div><p>“An <em>enterprise context management platform</em>”: give every agent the context to understand your business and how work gets done; Work IQ / Fabric IQ / Foundry IQ bring data, entities and rules together.</p></li>
+        <li><div class="who">AWS<small>What's New · 2026-12</small></div><p>AWS Context “<em>gives your agents a shared understanding of how your business works</em>”; it builds a context graph that maps what your terms mean, how your numbers are calculated, and which rules apply.</p></li>
+        <li><div class="who">Microsoft<small>Microsoft IQ · 2026-11</small></div><p>“An <em>enterprise context</em> management platform”: give every agent the context to understand your business and how work gets done; Work IQ / Fabric IQ / Foundry IQ bring data, entities and rules together.</p></li>
         <li><div class="who">Snowflake<small>Summit · 2026-06</small></div><p>“Without the right <em>decision context</em>” (industry semantics, KPI hierarchies, decision frameworks and policy guardrails), an agent can retrieve data flawlessly and still arrive at a decision that is strategically wrong.</p></li>
         <li><div class="who">Databricks<small>Genie Ontology</small></div><p>“The <em>unified context layer</em> that gives AI agents a business-aware map of your organization”: modeled knowledge you govern plus learned knowledge extracted from assets and usage.</p></li>
-        <li><div class="who">Palantir<small>Foundry Docs</small></div><p>“The Ontology represents the <em>decisions</em> in an enterprise, not simply the data”: data, logic, action and security for every operational decision.</p></li>
+        <li><div class="who">Palantir<small>Foundry Docs</small></div><p>“The Ontology represents the decisions in an enterprise, not simply the data”: data, logic, action and security for every operational decision.</p></li>
       </ul>
       <p class="dp-foot">来源：AWS What's New 2026-12-01 · Microsoft IQ · Snowflake × Accenture 2026-06 · Databricks Genie Ontology 文档 · Palantir Foundry Docs</p>
     </div>
