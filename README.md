@@ -3,6 +3,8 @@
 基于 [html-ppt-skill](https://github.com/lewislulu/html-ppt-skill) 的自包含静态 HTML 演示文稿工作区。
 纯静态 HTML/CSS/JS，无构建步骤，离线可渲染（仅 webfont 走 CDN，失败时回退系统字体）。
 
+> **装成 agent skill**：本仓库 `skills/fenix-ppt/` 是自包含的 fenix-ppt skill（DSH / Claude Code / Codex 等通用），安装步骤见 [install.md](install.md)。
+
 ## 目录结构
 
 ```
